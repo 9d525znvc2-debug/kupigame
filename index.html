@@ -209,11 +209,10 @@
   .theme-controls { display: flex; gap: 5px; align-items: center; }
   .theme-controls input { width: 60px; margin: 0; padding: 5px; text-align: center; }
 
-  /* Зачёркнутый email в профиле */
+  /* Email в профиле — без зачёркивания */
   #profile-email {
     color: var(--text-muted);
     font-size: 14px;
-    text-decoration: line-through;
     margin-top: 4px;
   }
 
@@ -402,8 +401,8 @@
     <button class="back-btn" onclick="show('home')" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
     <div class="auth-box">
       <h2 style="text-align:center; margin-bottom:10px;">Проверьте почту</h2>
-      <p class="hint-text">Мы отправили 6-значный код на <b id="confirm-email-address" style="color:var(--accent);"></b><br>Введите его ниже, чтобы активировать аккаунт.</p>
-      <input type="text" id="confirm-email-code" class="code-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+      <p class="hint-text">Мы отправили код на <b id="confirm-email-address" style="color:var(--accent);"></b><br>Введите его ниже, чтобы активировать аккаунт.</p>
+      <input type="text" id="confirm-email-code" class="code-input" placeholder="Код из письма" maxlength="10" inputmode="numeric" autocomplete="one-time-code">
       <button class="btn-primary" onclick="verifyEmailCode()" style="width:100%;">Подтвердить</button>
       <p style="text-align:center; margin-top:14px;">
         <a href="#" onclick="event.preventDefault(); resendConfirmCode()" style="color:var(--accent); font-size:13px; text-decoration:none;">Отправить код заново</a>
@@ -425,8 +424,8 @@
     <button class="back-btn" onclick="show('recovery-email')" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
     <div class="auth-box">
       <h2 style="text-align:center; margin-bottom:10px;">Введите код</h2>
-      <p class="hint-text">Код отправлен на <b id="recovery-code-address" style="color:var(--accent);"></b><br>Проверьте почту и введите 6 цифр.</p>
-      <input type="text" id="recovery-code" class="code-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+      <p class="hint-text">Код отправлен на <b id="recovery-code-address" style="color:var(--accent);"></b><br>Проверьте почту и введите код из письма.</p>
+      <input type="text" id="recovery-code" class="code-input" placeholder="Код из письма" maxlength="10" inputmode="numeric" autocomplete="one-time-code">
       <button class="btn-primary" onclick="verifyRecoveryCode()" style="width:100%;">Далее</button>
       <p style="text-align:center; margin-top:14px;">
         <a href="#" onclick="event.preventDefault(); show('recovery-email')" style="color:var(--accent); font-size:13px; text-decoration:none;">Изменить email</a>
@@ -569,24 +568,21 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }, duration);
   }
 
-  // Переопределяем стандартный alert — теперь он выглядит как toast
   window.alert = function(msg) {
     const t = String(msg).toLowerCase();
     let type = 'info';
-    if (t.includes('ошиб') || t.includes('неверн') || t.includes('некоррект') || t.includes('занят') || t.includes('запрещ') || t.includes('просроч') || t.includes('устарел') || t.includes('не найден')) type = 'error';
+    if (t.includes('ошиб') || t.includes('неверн') || t.includes('некоррект') || t.includes('занят') || t.includes('запрещ') || t.includes('просроч') || t.includes('устарел') || t.includes('не найден') || t.includes('не существу') || t.includes('не привязан')) type = 'error';
     else if (t.includes('успеш') || t.includes('обнов') || t.includes('добавл') || t.includes('сохран') || t.includes('отправл') || t.includes('пришл') || t.includes('подтвержд') || t.includes('активир') || t.includes('измен')) type = 'success';
     toast(msg, type);
   };
 
-  // Маскировка email (kup***@gmail.com)
+  // Маскировка email: фиксированные 8 звёзд + @ + домен
   function maskEmail(email) {
     if (!email || !email.includes('@')) return 'email не указан';
-    const [name, domain] = email.split('@');
-    if (name.length <= 3) return email;
-    return name.slice(0, 3) + '***@' + domain;
+    const domain = email.split('@')[1];
+    return '********@' + domain;
   }
 
-  // Промежуточные данные для флоу
   let _pendingConfirmEmail = null;
   let _recoveryEmail = null;
 
@@ -810,16 +806,23 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
   window.register = async () => {
     const nick = document.getElementById('reg-nick').value.trim();
-    const email = document.getElementById('reg-email').value.trim();
+    const emailRaw = document.getElementById('reg-email').value.trim();
     const pass = document.getElementById('reg-pass').value;
 
-    if (!nick || !email || !pass) return alert('Заполните все поля');
+    if (!nick || !emailRaw || !pass) return alert('Заполните все поля');
     if (nick.length < 3) return alert('Ник должен быть минимум 3 символа');
-    if (!isValidEmail(email)) return alert('Введите корректный email');
+    if (!isValidEmail(emailRaw)) return alert('Введите корректный email');
     if (pass.length < 6) return alert('Пароль должен быть минимум 6 символов');
 
+    const email = emailRaw.toLowerCase();
+
+    // Проверка ника
     const { data: existingNick } = await supabase.from('profiles').select('id').eq('nickname', nick).maybeSingle();
     if (existingNick) return alert('Этот ник уже занят, выберите другой');
+
+    // Проверка email (без учёта регистра)
+    const { data: existingEmail } = await supabase.from('profiles').select('id').ilike('email', email).maybeSingle();
+    if (existingEmail) return alert('Эта почта уже зарегистрирована. Войдите или восстановите пароль');
 
     const { data, error } = await supabase.auth.signUp({
       email: email,
@@ -828,14 +831,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     });
 
     if (error) {
-      const msg = String(error.message || '');
-      if (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('registered')) {
-        return alert('Этот email уже зарегистрирован. Попробуйте войти или восстановить пароль.');
+      const msg = String(error.message || '').toLowerCase();
+      if (msg.includes('already') || msg.includes('registered') || msg.includes('exists')) {
+        return alert('Эта почта уже зарегистрирована. Войдите или восстановите пароль');
       }
-      return alert('Ошибка регистрации: ' + msg);
+      return alert('Ошибка регистрации: ' + error.message);
     }
 
-    // Если сессии нет — значит включён Confirm email, показываем экран ввода кода
     if (data.user && !data.session) {
       _pendingConfirmEmail = email;
       document.getElementById('confirm-email-address').textContent = email;
@@ -844,7 +846,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       return;
     }
 
-    // Сессия есть (Confirm email выключен) — сразу входим
     if (data.user && data.session) {
       const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).maybeSingle();
       if (profile) {
@@ -865,22 +866,20 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
     if (!loginValue || !pass) return alert('Заполните все поля');
 
-    let email = loginValue;
+    const isEmailInput = loginValue.includes('@');
+    let email = null;
 
-    // Если ввели не email — ищем email по нику
-    if (!loginValue.includes('@')) {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('email')
-        .eq('nickname', loginValue)
-        .maybeSingle();
-
-      if (profile && profile.email) {
-        email = profile.email;
-      } else {
-        // fallback для старых аккаунтов, ещё не привязавших реальный email
-        email = `${loginValue.toLowerCase()}@kupigame.local`;
-      }
+    if (isEmailInput) {
+      email = loginValue.toLowerCase();
+      // Проверяем, есть ли такой email в profiles
+      const { data: profile } = await supabase.from('profiles').select('id').ilike('email', email).maybeSingle();
+      if (!profile) return alert('Пользователь с такой почтой не найден');
+    } else {
+      // Введён ник — ищем email по нику
+      const { data: profile } = await supabase.from('profiles').select('email').eq('nickname', loginValue).maybeSingle();
+      if (!profile) return alert('Пользователь с таким ником не найден');
+      if (!profile.email) return alert('У этого пользователя не привязан email. Обратитесь в поддержку.');
+      email = profile.email;
     }
 
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -888,7 +887,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       password: pass
     });
 
-    if (error) { alert('Неверный логин или пароль'); return; }
+    if (error) {
+      const msg = String(error.message || '').toLowerCase();
+      if (msg.includes('invalid') || msg.includes('credentials')) {
+        return alert('Неверный пароль');
+      }
+      return alert('Ошибка входа: ' + error.message);
+    }
 
     const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).single();
     if (profile) {
@@ -900,7 +905,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }
   }
 
-  // Открывает отдельный экран восстановления (без prompt)
   window.resetPassword = () => {
     document.getElementById('recovery-email').value = '';
     show('recovery-email');
@@ -911,7 +915,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     if (!email) return alert('Введите email');
     if (!isValidEmail(email)) return alert('Некорректный email');
 
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    const emailLower = email.toLowerCase();
+
+    // Проверяем, есть ли такой email
+    const { data: profile } = await supabase.from('profiles').select('id').ilike('email', emailLower).maybeSingle();
+    if (!profile) return alert('Пользователь с такой почтой не найден');
+
+    const { error } = await supabase.auth.resetPasswordForEmail(emailLower, {
       redirectTo: window.location.origin
     });
 
@@ -923,16 +933,16 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       return alert('Ошибка: ' + msg);
     }
 
-    _recoveryEmail = email;
-    document.getElementById('recovery-code-address').textContent = email;
+    _recoveryEmail = emailLower;
+    document.getElementById('recovery-code-address').textContent = emailLower;
     document.getElementById('recovery-code').value = '';
     show('recovery-code');
-    toast('Код отправлен на ' + maskEmail(email), 'success');
+    toast('Код отправлен на ' + maskEmail(emailLower), 'success');
   };
 
   window.verifyRecoveryCode = async () => {
     const code = document.getElementById('recovery-code').value.trim();
-    if (!code || code.length !== 6) return alert('Введите 6-значный код');
+    if (!code || code.length < 4 || code.length > 10) return alert('Введите код из письма');
     if (!_recoveryEmail) { alert('Сессия устарела, начните заново'); return show('recovery-email'); }
 
     const { error } = await supabase.auth.verifyOtp({
@@ -968,10 +978,9 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     _recoveryEmail = null;
   };
 
-  // ========== ПОДТВЕРЖДЕНИЕ EMAIL ==========
   window.verifyEmailCode = async () => {
     const code = document.getElementById('confirm-email-code').value.trim();
-    if (!code || code.length !== 6) return alert('Введите 6-значный код');
+    if (!code || code.length < 4 || code.length > 10) return alert('Введите код из письма');
     if (!_pendingConfirmEmail) { alert('Сессия устарела. Попробуйте войти.'); return show('login'); }
 
     const { data, error } = await supabase.auth.verifyOtp({
@@ -982,7 +991,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
     if (error) return alert('Неверный или просроченный код');
 
-    // После verifyOtp Supabase создаёт сессию
     const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).maybeSingle();
     if (profile) {
       currentUser = profile;
@@ -1013,7 +1021,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     toast('Код отправлен повторно', 'success');
   };
 
-  // ========== СИНХРОНИЗАЦИЯ EMAIL ИЗ AUTH → profiles ==========
   async function syncEmailFromAuth() {
     if (!currentUser) return;
     const { data: { user } } = await supabase.auth.getUser();
@@ -1167,7 +1174,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }).join('');
   }
 
-  // Сначала ищем в кэше currentProducts, потом уже идём в БД
   window.openProductDetail = async (id) => {
     let data = currentProducts.find(p => p.id === id);
 
@@ -1313,7 +1319,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     window.pay(link);
   }
 
-  // Строгая валидация ссылки + noopener/noreferrer
   window.pay = (link) => {
     if(!link) return alert('Ссылка не указана.');
     try {
@@ -1776,7 +1781,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     `;
   }
 
-  // Отправка ссылки для сброса пароля пользователю
   window.sendPasswordReset = async (email) => {
     if (!confirm('Отправить письмо для сброса пароля на ' + email + '?')) return;
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -2249,88 +2253,19 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     switchAdminTab('reviews', document.querySelectorAll('.admin-tab')[8]);
   }
 
-  // ========== НАСТРОЙКИ ==========
+  // ========== НАСТРОЙКИ (ПУСТОЙ РАЗДЕЛ) ==========
   async function loadHeroSettings(container) {
-    const { data } = await supabase.from('profiles').select('hero_width, hero_height, hero_fit, email').eq('nickname', 'KupiGame').single();
-
     container.innerHTML = `
       <div class="admin-block">
-        <h3 style="margin-bottom:15px;">Обложка на главную</h3>
-        <input type="file" id="hero-upload" accept="image/*">
-        <label style="color:var(--text-muted); font-size:12px; margin-top:10px; display:block;">Ширина (например: 100%, 500px)</label>
-        <input type="text" id="hero-width" value="${esc(data?.hero_width || '100%')}">
-        <label style="color:var(--text-muted); font-size:12px; display:block;">Высота (например: auto, 300px)</label>
-        <input type="text" id="hero-height" value="${esc(data?.hero_height || 'auto')}">
-        <label style="color:var(--text-muted); font-size:12px; display:block;">Заполнение (contain - вписать, cover - обрезать)</label>
-        <input type="text" id="hero-fit" value="${esc(data?.hero_fit || 'contain')}">
-        <button class="btn-primary" onclick="uploadHero()" style="width:100%; margin-top:15px;">Сохранить обложку</button>
-      </div>
-
-      <div class="admin-block" style="margin-top:20px;">
-        <h3 style="margin-bottom:15px;">Email владельца (KupiGame)</h3>
-        <p style="color:var(--text-muted); font-size:13px; margin-bottom:10px;">
-          После добавления email можно входить по нему и восстанавливать пароль. Он также отображается в профиле.
-        </p>
-        <input type="email" id="admin-owner-email" placeholder="owner@example.com" value="${esc(data?.email || currentUser?.email || '')}">
-        <button class="btn-primary" onclick="saveOwnerEmail()" style="width:100%;">Сохранить email</button>
+        <p style="color:var(--text-muted); text-align:center; padding:20px;">Раздел настроек пока пуст.</p>
       </div>
     `;
   }
 
-  window.saveOwnerEmail = async () => {
-    const email = document.getElementById('admin-owner-email').value.trim();
-    if (!email || !isValidEmail(email)) return alert('Введите корректный email');
-
-    // 1) обновляем email в Supabase Auth (для входа по нему)
-    const { error: authError } = await supabase.auth.updateUser({ email });
-    if (authError) return alert('Ошибка Supabase Auth: ' + authError.message);
-
-    // 2) дублируем в profiles для отображения и поиска
-    const { error: dbError } = await supabase
-      .from('profiles')
-      .update({ email })
-      .eq('id', currentUser.id);
-
-    if (dbError) return alert('Ошибка БД: ' + dbError.message);
-
-    currentUser.email = email;
-    updateAuthUI();
-    alert('Email сохранён. Если включено подтверждение email — проверьте почту и подтвердите новый адрес.');
-  };
-
-  window.uploadHero = async () => {
-    const input = document.getElementById('hero-upload');
-    const width = document.getElementById('hero-width').value || '100%';
-    const height = document.getElementById('hero-height').value || 'auto';
-    const fit = document.getElementById('hero-fit').value || 'contain';
-    if(!input.files[0]) return;
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      const base64 = e.target.result;
-      const { error } = await supabase.from('profiles').update({
-        hero_url: base64,
-        hero_width: width,
-        hero_height: height,
-        hero_fit: fit
-      }).eq('id', currentUser.id);
-
-      if(error) { alert('Ошибка: ' + error.message); return; }
-
-      applyHero();
-      alert('Обложка и настройки сохранены!');
-    };  reader.readAsDataURL(input.files[0]);
-  }
-
-  async function applyHero() {
-    // Баннер убран
-  }
-
-  window.sendBlockedChatReply = async () => {
-    alert('Функция временно недоступна.');
-  };
-  window.adminChangeUserPass = async (id) => {
-    alert('Для смены пароля перейдите в панель Supabase (вкладка "Люди").');
-  };
+  // Функции оставлены на случай, если понадобятся позже
+  async function applyHero() { /* Баннер убран */ }
+  window.sendBlockedChatReply = async () => { alert('Функция временно недоступна.'); };
+  window.adminChangeUserPass = async (id) => { alert('Для смены пароля перейдите в панель Supabase (вкладка "Люди").'); };
 
   // ========== ДОКУМЕНТЫ ==========
   const docs = {
@@ -2476,7 +2411,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         catalogBgUrl = adminProfile.catalog_bg;
     }
 
-    // Если пользователь кликнул ссылку из письма сброса — откроем экран нового пароля
     supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {
         document.getElementById('recovery-newpass').value = '';
