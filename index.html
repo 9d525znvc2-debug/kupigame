@@ -13,10 +13,10 @@
   :root { --primary: #8b5cf6; --primary-hover: #7c3aed; --bg: #090910; --card: #12121a; --text: #e8e8f0; --text-muted: #9898b0; --border: #2a2a3a; --accent: #38bdf8; --green: #10b981; --orange: #f97316; --star-gold: #fbbf24; --gray-status: #6b7280; }
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; background-image: radial-gradient(circle at 0% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%), radial-gradient(circle at 100% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 40%); background-attachment: fixed; }
-  
+
   header { background: rgba(9, 9, 16, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; padding: 10px 15px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); width: 100%; min-height: 65px; gap: 10px; transition: transform 0.3s ease; }
   header.hidden-header { transform: translateY(-100%); position: absolute; opacity: 0; pointer-events: none; }
-  
+
   .header-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 10px; }
   .logo { font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
   .logo-icon { width: 28px; height: 28px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); transform: rotate(45deg); border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(139, 92, 246, 0.6); }
@@ -49,7 +49,7 @@
   .dropdown-menu button.logout { color: #ff4d4d; }
 
   .nav-badge { background: var(--accent); color: #fff; font-size: 10px; padding: 1px 4px; border-radius: 8px; margin-left: 3px; font-weight: bold; display: inline-block; vertical-align: middle; }
-  
+
   @media (max-width: 600px) {
     header { flex-direction: column; align-items: stretch; padding: 10px; gap: 15px; }
     .header-top { width: 100%; }
@@ -60,12 +60,12 @@
     .profile-name { display: block; }
     .dropdown-menu { width: 100%; top: 55px; }
   }
-  
+
   main { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 10; }
   .screen { display: none; }
   .screen.active { display: block; animation: fadeIn 0.4s ease-in-out; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  
+
   .hero-container { position: relative; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #12121a, #1a1a26); border: 1px solid var(--border); margin-bottom: 25px; box-shadow: 0 10px 40px rgba(139, 92, 246, 0.15); }
   .hero-bg-glow { position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at center, rgba(139, 92, 246, 0.15) 0%, transparent 60%); animation: rotateGlow 20s linear infinite; z-index: 0; }
   @keyframes rotateGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -83,21 +83,21 @@
   .tg-card p { font-weight: bold; font-size: 16px; margin-bottom: 15px; background: linear-gradient(90deg, #fff, #d8b4fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .btn-tg { background: #229ED9; color: #fff; padding: 14px 24px; border-radius: 12px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.2s; width: 100%; font-size: 16px; box-shadow: 0 4px 15px rgba(34, 158, 217, 0.3); }
   .btn-tg:hover { background: #1a7fb3; transform: translateY(-2px); }
-  
+
   .bg-catalog-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-size: cover; background-position: center; z-index: -1; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
   .bg-catalog-layer.active { opacity: 1; }
   .bg-catalog-layer::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(9,9,16,0.95) 0%, rgba(9,9,16,0.4) 25%, rgba(9,9,16,0.2) 50%, rgba(9,9,16,0.4) 75%, rgba(9,9,16,0.95) 100%); }
 
   .games-grid-container { position: relative; z-index: 2; }
-  
+
   .game-card { position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 10px; cursor: pointer; min-height: 85px; background: rgba(30, 20, 50, 0.4); backdrop-filter: blur(10px); border: 1px solid rgba(139, 92, 246, 0.3); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
   .game-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4); border-color: rgba(139, 92, 246, 0.8); }
   .game-card-content { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 15px; }
   .game-card-left { display: flex; align-items: center; gap: 15px; }
-  
+
   .game-card-icon { width: 60px; height: 60px; border-radius: 12px; background: #12121a; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 4px 10px rgba(0,0,0,0.5); flex-shrink: 0; }
   .game-card-icon-fallback { width: 60px; height: 60px; border-radius: 12px; background: rgba(139, 92, 246, 0.2); display: flex; align-items: center; justify-content: center; font-size: 24px; border: 1px solid rgba(139, 92, 246, 0.5); flex-shrink: 0; }
-  
+
   .game-card-title { font-weight: 700; font-size: 16px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
   .game-card-arrow { color: #fff; font-size: 18px; opacity: 0.8; }
 
@@ -106,13 +106,13 @@
   .category-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; position: relative; z-index: 2; }
   .category-tab { background: rgba(18, 18, 26, 0.8); backdrop-filter: blur(10px); border: 1px solid var(--border); color: var(--text-muted); padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: bold; font-size: 15px; transition: all 0.2s; white-space: nowrap; }
   .category-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
-  
+
   .catalog-item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
   .catalog-item .cat-title { font-weight: bold; font-size: 18px; }
   .catalog-item .cat-shortdesc { font-size: 14px; color: var(--text-muted); }
   .catalog-item .cat-image { width: 100%; border-radius: 10px; max-height: 200px; object-fit: cover; }
   .catalog-item .p-price { font-size: 20px; font-weight: 800; color: var(--accent); }
-  
+
   .detail-product { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; position: relative; z-index: 2; }
   .seller-block { display: flex; align-items: center; gap: 15px; padding: 15px; background: #1a1a26; border-radius: 12px; margin-bottom: 20px; cursor: pointer; position: relative; z-index: 2; }
   .seller-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; overflow: hidden; }
@@ -172,30 +172,30 @@
   .unread-badge { background: var(--accent); color: #fff; font-size: 13px; font-weight: bold; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .unread-badge.orange { background: var(--orange); }
   .chat-box { background: var(--bg); border-radius: 12px; padding: 15px; margin-bottom: 15px; max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-  
-  .chat-msg { 
-    max-width: 85%; 
-    padding: 12px 15px; 
-    border-radius: 12px; 
-    font-size: 14px; 
-    line-height: 1.5; 
-    word-break: break-word; 
-    display: flex; 
-    flex-direction: column; 
+
+  .chat-msg {
+    max-width: 85%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+    display: flex;
+    flex-direction: column;
   }
   .chat-msg.my-msg { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
   .chat-msg.their-msg { background: #1a1a26; border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 2px; }
-  
-  .msg-sender { 
-    font-size: 11px; 
-    margin-bottom: 6px; 
-    font-weight: bold; 
-    opacity: 0.9; 
-    color: #c8c8d8; 
-    align-self: flex-start; 
+
+  .msg-sender {
+    font-size: 11px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    opacity: 0.9;
+    color: #c8c8d8;
+    align-self: flex-start;
   }
   .msg-sender.my-msg-text { color: #e8e8f0; }
-  
+
   .admin-tag { background: var(--green); color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 3px; font-weight: bold; }
   .btn-small { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: bold; border: none; cursor: pointer; }
   .btn-small.red { background: #ff4d4d; color: #fff; }
@@ -209,26 +209,42 @@
   .theme-controls { display: flex; gap: 5px; align-items: center; }
   .theme-controls input { width: 60px; margin: 0; padding: 5px; text-align: center; }
 
-  /* NEW: зачёркнутый email в профиле */
+  /* Зачёркнутый email в профиле */
   #profile-email {
     color: var(--text-muted);
     font-size: 14px;
     text-decoration: line-through;
     margin-top: 4px;
   }
+
+  /* Toast-уведомления */
+  #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+  .toast { min-width: 260px; max-width: 380px; padding: 14px 18px; border-radius: 12px; color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: flex; align-items: flex-start; gap: 10px; animation: toastIn 0.3s ease; pointer-events: auto; }
+  .toast.success { background: linear-gradient(135deg, #10b981, #059669); border: 1px solid #34d399; }
+  .toast.error { background: linear-gradient(135deg, #ef4444, #b91c1c); border: 1px solid #f87171; }
+  .toast.info { background: linear-gradient(135deg, #8b5cf6, #6d28d9); border: 1px solid #a78bfa; }
+  .toast.out { animation: toastOut 0.3s ease forwards; }
+  @keyframes toastIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
+
+  /* Экран ввода кода */
+  .code-input { font-size: 28px; letter-spacing: 12px; text-align: center; font-weight: 900; padding: 18px; }
+  .hint-text { color: var(--text-muted); font-size: 13px; text-align: center; margin-bottom: 18px; line-height: 1.5; }
 </style>
 </head>
 <body>
+
+<div id="toast-container"></div>
 
 <div id="catalog-bg-blur" class="bg-catalog-layer"></div>
 
 <header id="main-header">
   <div class="header-top">
     <div class="logo" onclick="show('home')">
-      <div class="logo-icon"><span>K</span></div> 
+      <div class="logo-icon"><span>K</span></div>
       <span class="logo-text">KupiGame</span>
     </div>
-    
+
     <div class="main-nav">
       <button onclick="show('home')" id="nav-home" class="active">Главная</button>
       <button onclick="show('catalog')" id="nav-catalog">Каталог</button>
@@ -324,7 +340,7 @@
         <div class="feature-desc">Только проверенные товары</div>
       </div>
     </div>
-    
+
     <div class="tg-card">
       <p>Все актуальные новости и отзывы</p>
       <a href="https://t.me/KupiGameOfficial" target="_blank" class="btn-tg">
@@ -350,7 +366,7 @@
     <button class="back-btn" onclick="goBackFromProduct()" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
     <div id="product-detail-content"></div>
   </section>
-  
+
   <section class="screen" id="screen-seller">
     <button class="back-btn" onclick="goBackFromSeller()" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
     <div id="seller-profile-content"></div>
@@ -382,6 +398,52 @@
     </div>
   </section>
 
+  <section class="screen" id="screen-confirm-email">
+    <button class="back-btn" onclick="show('home')" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
+    <div class="auth-box">
+      <h2 style="text-align:center; margin-bottom:10px;">Проверьте почту</h2>
+      <p class="hint-text">Мы отправили 6-значный код на <b id="confirm-email-address" style="color:var(--accent);"></b><br>Введите его ниже, чтобы активировать аккаунт.</p>
+      <input type="text" id="confirm-email-code" class="code-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+      <button class="btn-primary" onclick="verifyEmailCode()" style="width:100%;">Подтвердить</button>
+      <p style="text-align:center; margin-top:14px;">
+        <a href="#" onclick="event.preventDefault(); resendConfirmCode()" style="color:var(--accent); font-size:13px; text-decoration:none;">Отправить код заново</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-recovery-email">
+    <button class="back-btn" onclick="show('login')" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
+    <div class="auth-box">
+      <h2 style="text-align:center; margin-bottom:10px;">Восстановление пароля</h2>
+      <p class="hint-text">Введите email, указанный при регистрации. Мы отправим на него код для сброса пароля.</p>
+      <input type="email" id="recovery-email" placeholder="Ваш email" autocomplete="email">
+      <button class="btn-primary" onclick="sendRecoveryCode()" style="width:100%;">Отправить код</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-recovery-code">
+    <button class="back-btn" onclick="show('recovery-email')" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
+    <div class="auth-box">
+      <h2 style="text-align:center; margin-bottom:10px;">Введите код</h2>
+      <p class="hint-text">Код отправлен на <b id="recovery-code-address" style="color:var(--accent);"></b><br>Проверьте почту и введите 6 цифр.</p>
+      <input type="text" id="recovery-code" class="code-input" placeholder="000000" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+      <button class="btn-primary" onclick="verifyRecoveryCode()" style="width:100%;">Далее</button>
+      <p style="text-align:center; margin-top:14px;">
+        <a href="#" onclick="event.preventDefault(); show('recovery-email')" style="color:var(--accent); font-size:13px; text-decoration:none;">Изменить email</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-recovery-newpass">
+    <div class="auth-box">
+      <h2 style="text-align:center; margin-bottom:10px;">Новый пароль</h2>
+      <p class="hint-text">Придумайте новый пароль для вашего аккаунта. Минимум 6 символов.</p>
+      <input type="password" id="recovery-newpass" placeholder="Новый пароль" autocomplete="new-password">
+      <input type="password" id="recovery-newpass2" placeholder="Повторите пароль" autocomplete="new-password">
+      <button class="btn-primary" onclick="saveNewRecoveryPassword()" style="width:100%;">Сохранить пароль</button>
+    </div>
+  </section>
+
   <section class="screen" id="screen-profile">
     <button class="back-btn" onclick="show('home')" style="background:var(--card); border:1px solid var(--border); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; margin-bottom:15px;">← Назад</button>
     <h1 class="catalog-title" style="font-size: 24px;">Мой профиль</h1>
@@ -398,7 +460,7 @@
       <input type="password" id="new-password" placeholder="Новый пароль" autocomplete="new-password">
       <button class="btn-primary" onclick="changePassword()" style="width:100%;">Обновить пароль</button>
     </div>
-    
+
     <div class="auth-box">
       <h3 style="margin-bottom:15px; text-align:center;">Мои заявки в поддержку</h3>
       <button class="btn-secondary" onclick="openMyTickets()" style="margin-bottom:10px; width: 100%; max-width: none;">Посмотреть мои обращения</button>
@@ -438,7 +500,7 @@
       <p style="color:var(--text-muted); margin-bottom:20px; font-size:14px;">Отвечаем до 48 часов.</p>
       <textarea id="support-text" placeholder="Опишите проблему..." style="height:100px;"></textarea>
       <button class="btn-primary" onclick="sendTicket()" style="width:100%;">Отправить</button>
-      
+
       <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center;">
         <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 10px;">Нужна срочная помощь?</p>
         <a href="https://t.me/kupigame_support_bot" target="_blank" class="btn-secondary" style="display: inline-block; width: 100%; text-decoration: none; box-sizing: border-box;">Написать в поддержку в Telegram</a>
@@ -487,10 +549,46 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   let currentTicketId = null;
   let isAdminView = false;
   let currentProducts = [];
-  let previousScreen = 'products'; 
+  let previousScreen = 'products';
   let catalogBgUrl = '';
 
   const isAdmin = () => !!(currentUser && (currentUser.is_admin === true || currentUser.nickname === 'KupiGame'));
+
+  // ========== TOAST + ЗАМЕНА ALERT ==========
+  function toast(message, type = 'info', duration = 3500) {
+    const container = document.getElementById('toast-container');
+    if (!container) { console.log('[toast]', message); return; }
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    const icon = type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ';
+    el.innerHTML = `<span style="font-size:18px; line-height:1;">${icon}</span><span>${String(message).replace(/</g,'&lt;')}</span>`;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('out');
+      setTimeout(() => { el.remove(); }, 300);
+    }, duration);
+  }
+
+  // Переопределяем стандартный alert — теперь он выглядит как toast
+  window.alert = function(msg) {
+    const t = String(msg).toLowerCase();
+    let type = 'info';
+    if (t.includes('ошиб') || t.includes('неверн') || t.includes('некоррект') || t.includes('занят') || t.includes('запрещ') || t.includes('просроч') || t.includes('устарел') || t.includes('не найден')) type = 'error';
+    else if (t.includes('успеш') || t.includes('обнов') || t.includes('добавл') || t.includes('сохран') || t.includes('отправл') || t.includes('пришл') || t.includes('подтвержд') || t.includes('активир') || t.includes('измен')) type = 'success';
+    toast(msg, type);
+  };
+
+  // Маскировка email (kup***@gmail.com)
+  function maskEmail(email) {
+    if (!email || !email.includes('@')) return 'email не указан';
+    const [name, domain] = email.split('@');
+    if (name.length <= 3) return email;
+    return name.slice(0, 3) + '***@' + domain;
+  }
+
+  // Промежуточные данные для флоу
+  let _pendingConfirmEmail = null;
+  let _recoveryEmail = null;
 
   window.toggleProfileMenu = () => {
     document.getElementById('user-area').classList.toggle('active');
@@ -556,16 +654,16 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const target = document.getElementById('screen-' + screen);
     if(target) target.classList.add('active');
-    
+
     document.querySelectorAll('.main-nav button').forEach(b => b.classList.remove('active'));
     if(screen === 'home') document.getElementById('nav-home').classList.add('active');
     if(screen === 'catalog') { document.getElementById('nav-catalog').classList.add('active'); loadGames(); }
     if(screen === 'chats') { document.getElementById('nav-chats').classList.add('active'); loadChats(); }
-    
-    if(screen === 'admin') { 
+
+    if(screen === 'admin') {
         renderAdminTabs();
     }
-    
+
     document.getElementById('user-area').classList.remove('active');
     window.scrollTo(0, 0);
   }
@@ -590,7 +688,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       <button class="admin-tab" onclick="switchAdminTab('reviews', this)">Отзывы</button>
       <button class="admin-tab" onclick="switchAdminTab('settings', this)">Настройки</button>
     `;
-    
+
     checkBlockCounts();
     switchAdminTab('games', tabsContainer.firstElementChild);
   }
@@ -600,7 +698,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
     document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
     if(btn) btn.classList.add('active');
-    
+
     const content = document.getElementById('admin-content');
     content.innerHTML = '<p>Загрузка...</p>';
 
@@ -610,7 +708,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         else if(tab === 'catalog-bg') await loadAdminCatalogBg(content);
         else if(tab === 'themes') await loadAdminThemes(content);
         else if(tab === 'people') await loadAdminPeople(content);
-        else if(tab === 'tickets') await loadAdminTickets(content); 
+        else if(tab === 'tickets') await loadAdminTickets(content);
         else if(tab === 'admin-chats') await loadAdminChats(content);
         else if(tab === 'blocked') await loadBlockedUsers(content);
         else if(tab === 'unblock-requests') await loadAdminUnblockRequests(content);
@@ -629,23 +727,24 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const { count: reqCount } = await supabase.from('orders').select('*', { count: 'exact', head: true }).eq('status', 'unblock_request');
     const uEl = document.getElementById('unblock-count');
     if(uEl) uEl.textContent = reqCount || 0;
-    
+
     if(currentUser && !isAdmin()) {
         const { data: unread } = await supabase.from('orders')
             .select('id')
             .eq('buyer_id', currentUser.id)
             .eq('is_read_by_buyer', false);
         const badge = document.getElementById('nav-chats-badge');
-        if (unread && unread.length > 0) {
-            badge.textContent = unread.length;
-            badge.classList.remove('hidden');
-        } else {
-            badge.classList.add('hidden');
+        if (badge) {
+            if (unread && unread.length > 0) {
+                badge.textContent = unread.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
         }
     }
   }
 
-  // FIXED: безопасная работа с несуществующими элементами (nav-profile, logout-btn)
   async function checkBlock() {
     if(!currentUser) return false;
     const { data } = await supabase.from('profiles').select('is_blocked, block_reason').eq('id', currentUser.id).single();
@@ -674,19 +773,18 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       document.getElementById('auth-links').classList.add('hidden');
       document.getElementById('user-area').classList.remove('hidden');
       document.getElementById('user-nick').textContent = currentUser.nickname;
-      
-      const avatarHtml = currentUser.avatar 
-        ? `<img src="${esc(currentUser.avatar)}" style="width:100%;height:100%;object-fit:cover;">` 
+
+      const avatarHtml = currentUser.avatar
+        ? `<img src="${esc(currentUser.avatar)}" style="width:100%;height:100%;object-fit:cover;">`
         : esc(currentUser.nickname[0].toUpperCase());
-      
+
       document.getElementById('user-avatar').innerHTML = avatarHtml;
       document.getElementById('profile-nick').textContent = currentUser.nickname;
       document.getElementById('profile-avatar').innerHTML = avatarHtml;
 
-      // NEW: показываем email в профиле (зачёркнутый через CSS)
       const emailEl = document.getElementById('profile-email');
-      if (emailEl) emailEl.textContent = currentUser.email || 'email не указан';
-      
+      if (emailEl) emailEl.textContent = maskEmail(currentUser.email);
+
       if(isAdmin()) {
           document.getElementById('nav-admin').classList.remove('hidden');
       } else {
@@ -708,9 +806,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }
   }
 
-  // --- АВТОРИЗАЦИЯ ---
+  // ========== АВТОРИЗАЦИЯ ==========
 
-  // NEW: регистрация по нику + email + паролю
   window.register = async () => {
     const nick = document.getElementById('reg-nick').value.trim();
     const email = document.getElementById('reg-email').value.trim();
@@ -721,51 +818,47 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     if (!isValidEmail(email)) return alert('Введите корректный email');
     if (pass.length < 6) return alert('Пароль должен быть минимум 6 символов');
 
-    // проверка уникальности ника
-    const { data: existingNick } = await supabase
-      .from('profiles')
-      .select('id')
-      .eq('nickname', nick)
-      .maybeSingle();
+    const { data: existingNick } = await supabase.from('profiles').select('id').eq('nickname', nick).maybeSingle();
     if (existingNick) return alert('Этот ник уже занят, выберите другой');
 
-    // создаём пользователя в Supabase Auth
     const { data, error } = await supabase.auth.signUp({
       email: email,
       password: pass,
-      options: {
-        data: { nickname: nick }
-      }
+      options: { data: { nickname: nick } }
     });
 
-    if (error) return alert('Ошибка регистрации: ' + error.message);
-
-    if (data.user) {
-      // если требуется подтверждение email — сессии не будет
-      if (!data.session) {
-        alert('Аккаунт создан! Проверьте почту ' + email + ', перейдите по ссылке из письма и войдите.');
-        return;
+    if (error) {
+      const msg = String(error.message || '');
+      if (msg.toLowerCase().includes('already') || msg.toLowerCase().includes('registered')) {
+        return alert('Этот email уже зарегистрирован. Попробуйте войти или восстановить пароль.');
       }
+      return alert('Ошибка регистрации: ' + msg);
+    }
 
-      // сессия есть — создаём профиль
-      const { error: profError } = await supabase.from('profiles').insert([{
-        id: data.user.id,
-        nickname: nick,
-        email: email
-      }]);
+    // Если сессии нет — значит включён Confirm email, показываем экран ввода кода
+    if (data.user && !data.session) {
+      _pendingConfirmEmail = email;
+      document.getElementById('confirm-email-address').textContent = email;
+      document.getElementById('confirm-email-code').value = '';
+      show('confirm-email');
+      return;
+    }
 
-      if (profError) return alert('Ошибка профиля: ' + profError.message);
-
-      const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).single();
+    // Сессия есть (Confirm email выключен) — сразу входим
+    if (data.user && data.session) {
+      const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).maybeSingle();
       if (profile) {
         currentUser = profile;
         updateAuthUI();
         show('home');
+        toast('Добро пожаловать в KupiGame!', 'success');
+      } else {
+        toast('Аккаунт создан. Войдите.', 'success');
+        show('login');
       }
     }
   }
 
-  // NEW: вход по нику ИЛИ email
   window.login = async () => {
     const loginValue = document.getElementById('login-nick').value.trim();
     const pass = document.getElementById('login-pass').value;
@@ -774,7 +867,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
     let email = loginValue;
 
-    // если ввели не email — ищем email по нику
+    // Если ввели не email — ищем email по нику
     if (!loginValue.includes('@')) {
       const { data: profile } = await supabase
         .from('profiles')
@@ -800,39 +893,154 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).single();
     if (profile) {
       currentUser = profile;
+      await syncEmailFromAuth();
       updateAuthUI();
       const isBlocked = await checkBlock();
       if (!isBlocked) show('home');
     }
   }
 
-  // NEW: сброс пароля по email
-  window.resetPassword = async () => {
-    const email = prompt('Введите email, указанный при регистрации:');
-    if (!email) return;
+  // Открывает отдельный экран восстановления (без prompt)
+  window.resetPassword = () => {
+    document.getElementById('recovery-email').value = '';
+    show('recovery-email');
+  };
+
+  window.sendRecoveryCode = async () => {
+    const email = document.getElementById('recovery-email').value.trim();
+    if (!email) return alert('Введите email');
     if (!isValidEmail(email)) return alert('Некорректный email');
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: window.location.origin
     });
 
-    if (error) alert('Ошибка: ' + error.message);
-    else alert('Письмо для сброса пароля отправлено на ' + email + '. Проверьте почту.');
+    if (error) {
+      const msg = String(error.message || '');
+      if (msg.toLowerCase().includes('rate') || msg.toLowerCase().includes('limit')) {
+        return alert('Слишком много попыток. Подождите минуту и попробуйте снова.');
+      }
+      return alert('Ошибка: ' + msg);
+    }
+
+    _recoveryEmail = email;
+    document.getElementById('recovery-code-address').textContent = email;
+    document.getElementById('recovery-code').value = '';
+    show('recovery-code');
+    toast('Код отправлен на ' + maskEmail(email), 'success');
+  };
+
+  window.verifyRecoveryCode = async () => {
+    const code = document.getElementById('recovery-code').value.trim();
+    if (!code || code.length !== 6) return alert('Введите 6-значный код');
+    if (!_recoveryEmail) { alert('Сессия устарела, начните заново'); return show('recovery-email'); }
+
+    const { error } = await supabase.auth.verifyOtp({
+      email: _recoveryEmail,
+      token: code,
+      type: 'recovery'
+    });
+
+    if (error) {
+      return alert('Неверный или просроченный код');
+    }
+
+    document.getElementById('recovery-newpass').value = '';
+    document.getElementById('recovery-newpass2').value = '';
+    show('recovery-newpass');
+  };
+
+  window.saveNewRecoveryPassword = async () => {
+    const p1 = document.getElementById('recovery-newpass').value;
+    const p2 = document.getElementById('recovery-newpass2').value;
+
+    if (!p1 || p1.length < 6) return alert('Пароль должен быть минимум 6 символов');
+    if (p1 !== p2) return alert('Пароли не совпадают');
+
+    const { error } = await supabase.auth.updateUser({ password: p1 });
+    if (error) return alert('Ошибка: ' + error.message);
+
+    toast('Пароль успешно изменён!', 'success');
+    await supabase.auth.signOut();
+    currentUser = null;
+    updateAuthUI();
+    show('login');
+    _recoveryEmail = null;
+  };
+
+  // ========== ПОДТВЕРЖДЕНИЕ EMAIL ==========
+  window.verifyEmailCode = async () => {
+    const code = document.getElementById('confirm-email-code').value.trim();
+    if (!code || code.length !== 6) return alert('Введите 6-значный код');
+    if (!_pendingConfirmEmail) { alert('Сессия устарела. Попробуйте войти.'); return show('login'); }
+
+    const { data, error } = await supabase.auth.verifyOtp({
+      email: _pendingConfirmEmail,
+      token: code,
+      type: 'signup'
+    });
+
+    if (error) return alert('Неверный или просроченный код');
+
+    // После verifyOtp Supabase создаёт сессию
+    const { data: profile } = await supabase.from('profiles').select('*').eq('id', data.user.id).maybeSingle();
+    if (profile) {
+      currentUser = profile;
+      await syncEmailFromAuth();
+      updateAuthUI();
+      show('home');
+      toast('Аккаунт активирован. Добро пожаловать!', 'success');
+    } else {
+      toast('Аккаунт активирован. Войдите.', 'success');
+      show('login');
+    }
+    _pendingConfirmEmail = null;
+  };
+
+  window.resendConfirmCode = async () => {
+    if (!_pendingConfirmEmail) return alert('Email не указан');
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: _pendingConfirmEmail
+    });
+    if (error) {
+      const msg = String(error.message || '');
+      if (msg.toLowerCase().includes('rate') || msg.toLowerCase().includes('limit')) {
+        return alert('Слишком часто. Подождите минуту.');
+      }
+      return alert('Ошибка: ' + msg);
+    }
+    toast('Код отправлен повторно', 'success');
+  };
+
+  // ========== СИНХРОНИЗАЦИЯ EMAIL ИЗ AUTH → profiles ==========
+  async function syncEmailFromAuth() {
+    if (!currentUser) return;
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user || !user.email) return;
+    if (user.email === currentUser.email) return;
+
+    const { error } = await supabase.from('profiles').update({ email: user.email }).eq('id', user.id);
+    if (!error) {
+      currentUser.email = user.email;
+      const emailEl = document.getElementById('profile-email');
+      if (emailEl) emailEl.textContent = maskEmail(user.email);
+    }
   }
 
-  window.logout = async () => { 
+  window.logout = async () => {
     document.getElementById('user-area').classList.remove('active');
-    await supabase.auth.signOut(); 
-    currentUser = null; 
-    updateAuthUI(); 
-    show('home'); 
+    await supabase.auth.signOut();
+    currentUser = null;
+    updateAuthUI();
+    show('home');
   }
 
   window.changePassword = async () => {
     const newPass = document.getElementById('new-password').value;
     if(newPass.length < 6) return alert('Пароль слишком короткий (минимум 6 символов)');
     const { error } = await supabase.auth.updateUser({ password: newPass });
-    if(error) alert(error.message); 
+    if(error) alert(error.message);
     else {
       alert('Пароль обновлен!');
       document.getElementById('new-password').value = '';
@@ -842,7 +1050,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   window.uploadAvatar = async (input) => {
     const file = input.files[0];
     if(!file) return;
-    
+
     try {
         const reader = new FileReader();
         reader.onload = async (e) => {
@@ -861,10 +1069,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }
   }
 
-  // --- КАТАЛОГ ---
+  // ========== КАТАЛОГ ==========
   async function loadGames() {
     const list = document.getElementById('games-list');
-    
+
     const { data } = await supabase.from('games').select('*');
     if(!data || data.length === 0) { list.innerHTML = '<p style="color:var(--text-muted);">Игр пока нет.</p>'; return; }
 
@@ -872,8 +1080,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
     list.innerHTML = data.map(g => {
       const hasValidImg = isValidImg(g.img);
-      const iconHtml = hasValidImg 
-        ? `<img src="${esc(g.img)}" class="game-card-icon">` 
+      const iconHtml = hasValidImg
+        ? `<img src="${esc(g.img)}" class="game-card-icon">`
         : `<div class="game-card-icon-fallback">🎮</div>`;
 
       return `
@@ -890,13 +1098,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   }
   window.openGame = async (gameName) => {
     document.getElementById('catalog-bg-blur').classList.remove('active');
-    
+
     document.getElementById('products-title').textContent = gameName;
     const { data } = await supabase.from('products').select('*').eq('game', gameName);
     currentProducts = data || [];
-    
+
     renderCategoryTabs();
-    
+
     const firstCat = document.querySelector('.category-tab');
     if (firstCat) {
         firstCat.classList.add('active');
@@ -904,7 +1112,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     } else {
         document.getElementById('products-list').innerHTML = '<div style="text-align:center; padding: 40px 20px; color:var(--text-muted); font-size:16px;">В этой игре пока нет товаров.</div>';
     }
-    
+
     previousScreen = 'catalog';
     show('products');
   }
@@ -919,9 +1127,9 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
             uniqueCats[cat] = order;
         }
     });
-    
+
     const sortedCats = Object.keys(uniqueCats).sort((a, b) => uniqueCats[a] - uniqueCats[b]);
-    
+
     tabsContainer.innerHTML = sortedCats.map(cat => `
         <button class="category-tab" onclick="filterProducts('${esc(cat).replace(/'/g, "\\'")}', this)">${esc(cat)}</button>
     `).join('');
@@ -935,7 +1143,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
   function renderFilteredProducts(category) {
     const list = document.getElementById('products-list');
-    
+
     const filtered = currentProducts.filter(p => {
         const pCat = p.category || 'Прочее';
         return pCat === category;
@@ -959,7 +1167,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }).join('');
   }
 
-  // IMPROVED: сначала ищем в кэше currentProducts, потом уже идём в БД
+  // Сначала ищем в кэше currentProducts, потом уже идём в БД
   window.openProductDetail = async (id) => {
     let data = currentProducts.find(p => p.id === id);
 
@@ -973,8 +1181,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }
 
     const content = document.getElementById('product-detail-content');
-    
-    const images = data.images || []; 
+
+    const images = data.images || [];
     const imagesHtml = images.length > 0 ? `
       <div class="product-images">
         ${images.map(img => `<img src="${esc(img)}" onclick="openModal(this.src)">`).join('')}
@@ -993,10 +1201,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         </div>
         <div style="margin-left:auto; color:var(--text-muted);">→</div>
       </div>
-      
+
       <div class="detail-product">
         <div class="product-title-big" style="color:${esc(titleColor)}">${esc(data.title)}</div>
-        
+
         <div class="desc-container">
           <div class="desc-label">Краткое описание</div>
           <div class="desc-text">${esc(data.shortdesc || 'Краткое описание отсутствует')}</div>
@@ -1006,9 +1214,9 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
           <div class="desc-label">Подробное описание</div>
           <div class="desc-text">${esc(data.description || 'Подробное описание отсутствует')}</div>
         </div>
-        
+
         ${imagesHtml}
-        
+
         <div class="action-block">
           <div class="price-display">${priceDisplay}</div>
           <button class="btn-primary" onclick="attemptPurchase('${esc(data.paylink || '').replace(/'/g, "\\'")}')" style="width:100%;">Оплатить</button>
@@ -1041,15 +1249,15 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const { data: products } = await supabase.from('products').select('*');
     const { data: adminProfile } = await supabase.from('profiles').select('avatar').eq('nickname', 'KupiGame').single();
     const { data: reviews } = await supabase.from('reviews').select('*').order('created_at', { ascending: false });
-    
+
     let avg = 0;
     if (reviews && reviews.length > 0) {
         const sum = reviews.reduce((a, b) => a + b.rating, 0);
         avg = (sum / reviews.length).toFixed(1);
     }
 
-    const avatarHtml = adminProfile && adminProfile.avatar 
-      ? `<img src="${esc(adminProfile.avatar)}" style="width:100%; height:100%; object-fit:cover;">` 
+    const avatarHtml = adminProfile && adminProfile.avatar
+      ? `<img src="${esc(adminProfile.avatar)}" style="width:100%; height:100%; object-fit:cover;">`
       : 'K';
 
     const content = document.getElementById('seller-profile-content');
@@ -1058,13 +1266,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         <div style="width:80px; height:80px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 15px; overflow:hidden;">${avatarHtml}</div>
         <h2 style="margin-bottom:5px;">${esc(nickname)}</h2>
         <p style="color:var(--text-muted); font-size:14px; margin-bottom:15px;">Владелец магазина · проверенный продавец</p>
-        
+
         <div style="font-size:24px; margin-bottom:10px; display:flex; justify-content:center;">
             ${renderStars(avg)}
         </div>
         <p style="color:var(--text-muted); font-size:14px; margin-bottom:20px;">Рейтинг: ${avg} · товаров: ${products ? products.length : 0}</p>
       </div>
-      
+
       <h3 style="margin-bottom:15px;">Отзывы (${reviews ? reviews.length : 0})</h3>
       <div>
         ${(!reviews || reviews.length === 0) ? '<p style="color:var(--text-muted); font-size:14px;">Отзывов пока нет.</p>' : reviews.map(r => `
@@ -1105,8 +1313,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     window.pay(link);
   }
 
-  // IMPROVED: строгая валидация ссылки + noopener/noreferrer
-  window.pay = (link) => { 
+  // Строгая валидация ссылки + noopener/noreferrer
+  window.pay = (link) => {
     if(!link) return alert('Ссылка не указана.');
     try {
       const u = new URL(link);
@@ -1114,10 +1322,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     } catch {
       return alert('Некорректная ссылка.');
     }
-    window.open(link, '_blank', 'noopener,noreferrer'); 
+    window.open(link, '_blank', 'noopener,noreferrer');
   }
 
-  // --- АДМИНКА: ИГРЫ ---
+  // ========== АДМИНКА: ИГРЫ ==========
   async function loadAdminGames(container) {
     const { data } = await supabase.from('games').select('*');
     container.innerHTML = `
@@ -1172,7 +1380,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         const file = document.getElementById('edit-game-file').files[0];
         if(!url && !file) return alert('Вставьте ссылку или выберите файл');
 
-        let imgUrl = url; 
+        let imgUrl = url;
 
         if(file) {
             const fileExt = file.name.split('.').pop();
@@ -1184,13 +1392,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         }
 
         const { error } = await supabase.from('games').update({ img: imgUrl }).eq('id', id);
-        if(error) throw new Error('Ошибка базы данных: ' + error.message); 
-        alert('Фото обновлено!'); 
+        if(error) throw new Error('Ошибка базы данных: ' + error.message);
+        alert('Фото обновлено!');
         closeEditGameModal();
-        switchAdminTab('games', document.querySelector('.admin-tab')); 
+        switchAdminTab('games', document.querySelector('.admin-tab'));
     } catch(err) {
         alert('ОШИБКА: ' + err.message);
-        closeEditGameModal(); 
+        closeEditGameModal();
     }
   }
 
@@ -1200,7 +1408,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const file = document.getElementById('game-img-upload').files[0];
     if(!name) return alert('Введите название игры');
 
-    let imgUrl = url; 
+    let imgUrl = url;
 
     if(file) {
         const fileExt = file.name.split('.').pop();
@@ -1212,26 +1420,26 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     }
 
     const { error } = await supabase.from('games').insert([{ name, img: imgUrl }]);
-    if(error) alert('Ошибка: ' + error.message); 
-    else { 
-        alert('Игра добавлена!'); 
+    if(error) alert('Ошибка: ' + error.message);
+    else {
+        alert('Игра добавлена!');
         document.getElementById('new-game-name').value = '';
         document.getElementById('new-game-url').value = '';
         document.getElementById('game-img-upload').value = '';
-        switchAdminTab('games', document.querySelector('.admin-tab')); 
+        switchAdminTab('games', document.querySelector('.admin-tab'));
     }
   }
 
-  window.deleteGame = async (id) => { 
+  window.deleteGame = async (id) => {
     if(!confirm('Удалить игру?')) return;
-    const { error } = await supabase.from('games').delete().eq('id', id); 
+    const { error } = await supabase.from('games').delete().eq('id', id);
     if(error) alert('Ошибка: ' + error.message); else switchAdminTab('games', document.querySelector('.admin-tab'));
   }
-  
-  // --- АДМИНКА: ФОН КАТАЛОГА ---
+
+  // ========== АДМИНКА: ФОН КАТАЛОГА ==========
   async function loadAdminCatalogBg(container) {
     const { data } = await supabase.from('profiles').select('catalog_bg').eq('nickname', 'KupiGame').single();
-    
+
     container.innerHTML = `
       <div class="admin-block">
         <h3 style="margin-bottom:15px;">Фон страницы Каталог</h3>
@@ -1249,7 +1457,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         const file = document.getElementById('catalog-bg-file').files[0];
         if(!url && !file) return alert('Вставьте ссылку или выберите файл');
 
-        let imgUrl = url; 
+        let imgUrl = url;
 
         if(file) {
             const fileExt = file.name.split('.').pop();
@@ -1261,21 +1469,21 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         }
 
         const { error } = await supabase.from('profiles').update({ catalog_bg: imgUrl }).eq('nickname', 'KupiGame');
-        if(error) throw new Error('Ошибка базы данных: ' + error.message); 
-        
+        if(error) throw new Error('Ошибка базы данных: ' + error.message);
+
         catalogBgUrl = imgUrl;
-        alert('Фон каталога обновлен!'); 
-        switchAdminTab('catalog-bg', document.querySelectorAll('.admin-tab')[2]); 
+        alert('Фон каталога обновлен!');
+        switchAdminTab('catalog-bg', document.querySelectorAll('.admin-tab')[2]);
     } catch(err) {
         alert('ОШИБКА: ' + err.message);
     }
   }
 
-  // --- АДМИНКА: ТОВАРЫ ---
+  // ========== АДМИНКА: ТОВАРЫ ==========
   async function loadAdminProducts(container) {
     const { data: games } = await supabase.from('games').select('*');
     const { data: products } = await supabase.from('products').select('*');
-    
+
     const themesByGame = {};
     (products || []).forEach(p => {
         const g = p.game || 'Без игры';
@@ -1294,7 +1502,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
             <option value="">-- Выберите игру --</option>
             ${(games || []).map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join('')}
         </select>
-        
+
         <div style="background:var(--bg); padding:15px; border-radius:10px; border:1px solid var(--border); margin-bottom:15px;">
             <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:5px;">Выберите тематику для этой игры:</label>
             <select id="admin-category-select" onchange="document.getElementById('admin-category-input').value = this.value">
@@ -1339,7 +1547,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         <div id="themes-manager-list" style="margin-top:15px;"></div>
       </div>
     `;
-    
+
     window.themesByGame = themesByGame;
     window.updateCategoryOptions();
   }
@@ -1348,9 +1556,9 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const game = document.getElementById('admin-game-select').value;
     const catSelect = document.getElementById('admin-category-select');
     const themes = window.themesByGame[game] || {};
-    
-    catSelect.innerHTML = '<option value="">-- Новая тематика --</option>' + 
-        Object.keys(themes).sort((a,b) => themes[a] - themes[b]).map(cat => 
+
+    catSelect.innerHTML = '<option value="">-- Новая тематика --</option>' +
+        Object.keys(themes).sort((a,b) => themes[a] - themes[b]).map(cat =>
             `<option value="${esc(cat)}">${esc(cat)} (Порядок: ${themes[cat]})</option>`
         ).join('');
   }
@@ -1358,7 +1566,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   window.renderGameThemes = () => {
     const game = document.getElementById('theme-game-select').value;
     const list = document.getElementById('themes-manager-list');
-    
+
     if (!game) {
         list.innerHTML = '<p style="color:var(--text-muted);">Выберите игру, чтобы увидеть её тематики.</p>';
         return;
@@ -1406,7 +1614,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
   window.deleteThemeFromGame = async (gameName, categoryName) => {
     const { count } = await supabase.from('products').select('*', { count: 'exact', head: true }).eq('game', gameName).eq('category', categoryName);
-    
+
     if (count > 0) {
         return alert(`Нельзя удалить тематику "${categoryName}" в игре "${gameName}", так как в ней есть товары (${count} шт). Сначала удалите или перенесите эти товары.`);
     }
@@ -1445,7 +1653,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
     let imagesBase64 = [];
     if(files.length > 10) return alert('Максимум 10 картинок');
-    
+
     if(files.length > 0) {
       for (let i = 0; i < files.length; i++) {
         const b64 = await new Promise((resolve) => {
@@ -1463,7 +1671,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       const { error } = await supabase.from('products').update(updateData).eq('id', id);
       if(error) alert('Ошибка: ' + error.message); else { alert('Товар обновлен!'); switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]); }
     } else {
-      const { error } = await supabase.from('products').insert([{ 
+      const { error } = await supabase.from('products').insert([{
         game, title, title_color: color, price: Number(price), shortdesc, description: desc, paylink, images: imagesBase64, category, category_order
       }]);
       if(error) alert('Ошибка: ' + error.message); else { alert('Товар добавлен!'); switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]); }
@@ -1482,7 +1690,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     document.getElementById('admin-shortdesc').value = data.shortdesc || '';
     document.getElementById('admin-desc').value = data.description || '';
     document.getElementById('admin-paylink').value = data.paylink || '';
-    
+
     document.getElementById('product-form-title').textContent = 'Редактировать товар';
     document.getElementById('product-submit-btn').textContent = 'Сохранить изменения';
     document.getElementById('product-cancel-btn').classList.remove('hidden');
@@ -1510,7 +1718,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]);
   }
 
-  // --- АДМИНКА: ТЕМАТИКИ ---
+  // ========== АДМИНКА: ТЕМАТИКИ ==========
   async function loadAdminThemes(container) {
     container.innerHTML = `
       <div class="admin-block">
@@ -1520,7 +1728,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     `;
   }
 
-  // --- АДМИНКА: ЛЮДИ ---
+  // ========== АДМИНКА: ЛЮДИ ==========
   async function loadAdminPeople(container) {
     container.innerHTML = `
       <div class="admin-block">
@@ -1537,28 +1745,28 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const { data } = await supabase.from('profiles').select('*').eq('nickname', nick).single();
     const res = document.getElementById('user-search-result');
     if(!data) { res.innerHTML = '<p style="color:red; padding:15px;">Пользователь не найден</p>'; return; }
-    
+
     res.innerHTML = `
       <div class="admin-block">
         <h3>${esc(data.nickname)}</h3>
         <p style="margin-bottom:10px;">Статус: ${data.is_blocked ? '<span style="color:red;">Заблокирован</span>' : 'Активен'}</p>
-        <p style="margin-bottom:10px; font-size:14px;">Email: ${data.email ? esc(data.email) : '<span style="color:orange;">не указан</span>'}</p>
-        
+        <p style="margin-bottom:10px; font-size:14px;">Email: ${data.email ? esc(maskEmail(data.email)) : '<span style="color:orange;">не указан</span>'}</p>
+
         <h4 style="margin:15px 0 10px;">Сменить пароль</h4>
-        ${data.email 
+        ${data.email
           ? `<p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Отправить пользователю ссылку для сброса пароля на его email. Он сам задаст новый пароль.</p>
              <button class="btn-primary" onclick="sendPasswordReset('${esc(data.email)}')" style="width:100%; background:var(--accent); margin-bottom:10px;">Отправить сброс пароля</button>`
           : `<p style="font-size:12px; color:orange; margin-bottom:10px;">У пользователя не указан email — отправка сброса невозможна.</p>`
         }
         <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Прямая смена чужого пароля через клиент невозможна из соображений безопасности Supabase. Используйте панель Supabase или отправьте сброс на email.</p>
         <button class="btn-primary" onclick="window.open('https://supabase.com/dashboard/project/nmowfdsawvrkqhrnlzth/auth/users', '_blank')" style="width:100%; background:var(--green); margin-bottom:15px;">Открыть панель Supabase</button>
-        
+
         <h4 style="margin:15px 0 10px;">Написать в чат</h4>
         <textarea id="admin-chat-text" placeholder="Сообщение человеку..." style="height:80px;"></textarea>
         <button class="btn-primary" onclick="adminSendChat('${data.id}')" style="width:auto; padding:6px 12px;">Отправить</button>
-        
+
         <h4 style="margin:15px 0 10px;">Блокировка</h4>
-        ${data.is_blocked 
+        ${data.is_blocked
           ? `<p style="color:red; margin-bottom:10px;">Причина: ${esc(data.block_reason)}</p>
              <button class="btn-green" onclick="unblockUser('${data.id}', '${esc(data.nickname).replace(/'/g, "\\'")}')">Разблокировать</button>`
           : `<input type="text" id="block-reason-input" placeholder="Причина блокировки">
@@ -1568,7 +1776,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     `;
   }
 
-  // NEW: отправка ссылки для сброса пароля пользователю
+  // Отправка ссылки для сброса пароля пользователю
   window.sendPasswordReset = async (email) => {
     if (!confirm('Отправить письмо для сброса пароля на ' + email + '?')) return;
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -1583,14 +1791,14 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     if(!text) return;
 
     const { data: existingChats } = await supabase.from('orders').select('*').eq('buyer_id', userId).eq('status', 'admin_chat');
-    
+
     let orderId;
     if (existingChats && existingChats.length > 0) {
       orderId = existingChats[0].id;
     } else {
-      const { data: newOrder, error } = await supabase.from('orders').insert([{ 
-        buyer_id: userId, 
-        status: 'admin_chat', 
+      const { data: newOrder, error } = await supabase.from('orders').insert([{
+        buyer_id: userId,
+        status: 'admin_chat',
         message: 'Чат открыт администратором',
         is_read_by_buyer: false
       }]).select();
@@ -1598,14 +1806,14 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       orderId = newOrder[0].id;
     }
 
-    const { error: msgError } = await supabase.from('ticket_messages').insert([{ 
-      ticket_id: orderId, 
-      sender_id: currentUser.id, 
-      message: text 
+    const { error: msgError } = await supabase.from('ticket_messages').insert([{
+      ticket_id: orderId,
+      sender_id: currentUser.id,
+      message: text
     }]);
 
     if(msgError) { alert('Ошибка: ' + msgError.message); return; }
-    
+
     alert('Сообщение отправлено в Админ-чаты!');
     document.getElementById('admin-chat-text').value = '';
   }
@@ -1641,7 +1849,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     `).join('');
   }
 
-  // --- АДМИНКА: ЗАЯВКИ ---
+  // ========== АДМИНКА: ЗАЯВКИ ==========
   async function loadAdminTickets(container) {
     const { data } = await supabase.from('orders').select('*').eq('status', 'open');
     container.innerHTML = (data || []).map(t => `
@@ -1678,10 +1886,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     currentTicketId = id;
     isAdminView = true;
     const { data: ticket } = await supabase.from('orders').select('*').eq('id', id).single();
-    
+
     const { data: buyer } = await supabase.from('profiles').select('nickname, avatar').eq('id', ticket.buyer_id).single();
     const { data: msgs } = await supabase.from('ticket_messages').select('*').eq('ticket_id', id).order('created_at');
-    
+
     const chatBox = document.getElementById('ticket-chat-box');
     let chatHtml = `<div class="chat-msg their-msg">
       <div class="msg-sender">${esc(buyer ? buyer.nickname : 'Покупатель')}</div>
@@ -1691,13 +1899,13 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     if(msgs) msgs.forEach(m => {
       const isMsgAdmin = m.sender_id === currentUser.id;
       const senderName = isMsgAdmin ? 'KupiGame <span class="admin-tag">Админ</span>' : esc(buyer ? buyer.nickname : 'Покупатель');
-      
+
       chatHtml += `<div class="chat-msg ${isMsgAdmin ? 'my-msg' : 'their-msg'}">
         <div class="msg-sender ${isMsgAdmin ? 'my-msg-text' : ''}">${senderName}</div>
         <div style="white-space: pre-wrap;">${esc(m.message)}</div>
       </div>`;
     });
-    
+
     chatBox.innerHTML = chatHtml;
     document.getElementById('ticket-status-badge').innerHTML = '';
     document.getElementById('ticket-reply-area').style.display = 'block';
@@ -1726,15 +1934,15 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     renderAdminTabs();
   }
 
-  // --- ЧАТЫ (ДЛЯ ПОЛЬЗОВАТЕЛЯ) ---
+  // ========== ЧАТЫ (ДЛЯ ПОЛЬЗОВАТЕЛЯ) ==========
   async function loadChats() {
     const { data } = await supabase.from('orders').select('*').eq('buyer_id', currentUser.id).order('created_at', { ascending: false });
     const list = document.getElementById('chats-list');
     if(!data || data.length === 0) { list.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:20px;">У вас нет чатов</p>'; return; }
-    
+
     const { data: adminProfile } = await supabase.from('profiles').select('nickname, avatar').eq('nickname', 'KupiGame').single();
-    const adminAvatar = adminProfile && adminProfile.avatar 
-      ? `<img src="${esc(adminProfile.avatar)}">` 
+    const adminAvatar = adminProfile && adminProfile.avatar
+      ? `<img src="${esc(adminProfile.avatar)}">`
       : 'K';
 
     list.innerHTML = data.map(t => {
@@ -1743,7 +1951,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       const rawMsg = t.message || '';
       const lastMsg = rawMsg.length > 40 ? rawMsg.substring(0, 40) + '...' : rawMsg;
       const isUnread = t.is_read_by_buyer === false;
-      
+
       return `
         <div class="chat-list-item ${isUnread ? 'unread' : ''}" onclick="openTicketView(${t.id})">
           <div class="chat-avatar">${avatar}</div>
@@ -1771,24 +1979,24 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   window.openTicketView = async (id) => {
     currentTicketId = id;
     isAdminView = false;
-    
+
     await supabase.from('orders').update({ is_read_by_buyer: true }).eq('id', id);
     checkBlockCounts();
-    
+
     const { data: ticket } = await supabase.from('orders').select('*').eq('id', id).single();
     const { data: msgs } = await supabase.from('ticket_messages').select('*').eq('ticket_id', id).order('created_at');
-    
+
     const chatBox = document.getElementById('ticket-chat-box');
     let chatHtml = `<div class="chat-msg their-msg">
       <div class="msg-sender">${esc(currentUser.nickname)}</div>
       <div style="white-space: pre-wrap;">${esc(ticket.message)}</div>
     </div>`;
-      
+
     if(msgs) {
       msgs.forEach(m => {
         const isAdminMsg = m.sender_id !== currentUser.id;
         const senderName = isAdminMsg ? 'KupiGame <span class="admin-tag">Админ</span>' : esc(currentUser.nickname);
-        
+
         chatHtml += `<div class="chat-msg ${isAdminMsg ? 'their-msg' : 'my-msg'}">
           <div class="msg-sender ${!isAdminMsg ? 'my-msg-text' : ''}">${senderName}</div>
           <div style="white-space: pre-wrap;">${esc(m.message)}</div>
@@ -1796,7 +2004,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       });
     }
     chatBox.innerHTML = chatHtml;
-    
+
     const statusBadge = document.getElementById('ticket-status-badge');
     const replyArea = document.getElementById('ticket-reply-area');
     const actionsArea = document.getElementById('ticket-actions');
@@ -1835,7 +2043,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const text = document.getElementById('ticket-reply-text').value;
     if(!text) return;
     await supabase.from('ticket_messages').insert([{ ticket_id: currentTicketId, sender_id: currentUser.id, message: text }]);
-    
+
     if (isAdminView) {
         await supabase.from('orders').update({ is_read_by_buyer: false }).eq('id', currentTicketId);
     } else {
@@ -1868,7 +2076,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const text = document.getElementById('support-text').value;
     if(!text) return;
     const { error } = await supabase.from('orders').insert([{ buyer_id: currentUser.id, status: 'open', message: text }]);
-    if(error) alert('Ошибка базы: ' + error.message); 
+    if(error) alert('Ошибка базы: ' + error.message);
     else { alert('Заявка отправлена!'); document.getElementById('support-text').value = ''; show('profile'); }
   }
 
@@ -1878,42 +2086,42 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     if(!currentUser) return alert('Ошибка: вы не авторизованы');
 
     const blockReason = document.getElementById('block-reason').textContent;
-    
+
     const message = `Ник: ${currentUser.nickname}\nПричина: ${blockReason}\nПочему не согласны с блокировкой: ${reason}`;
 
-    const { error } = await supabase.from('orders').insert([{ 
-      buyer_id: currentUser.id, 
-      status: 'unblock_request', 
+    const { error } = await supabase.from('orders').insert([{
+      buyer_id: currentUser.id,
+      status: 'unblock_request',
       message: message
     }]);
-    
+
     if(error) { alert('ОШИБКА БАЗЫ: ' + error.message); return; }
     alert('Заявка отправлена владельцу!');
     show('blocked');
   }
 
-  // --- БЛОКИРОВАННЫЕ: МОИ ЗАЯВКИ ---
+  // ========== БЛОКИРОВАННЫЕ: МОИ ЗАЯВКИ ==========
   window.openBlockedTickets = async () => {
     const list = document.getElementById('blocked-tickets-list');
     if (!currentUser) return;
-    
+
     const { data, error } = await supabase.from('orders')
         .select('*')
         .eq('buyer_id', currentUser.id)
-        .neq('status', 'admin_chat') 
+        .neq('status', 'admin_chat')
         .order('created_at', { ascending: false });
-        
+
     if (error) {
         list.innerHTML = '<p style="color:red;">Ошибка загрузки: ' + error.message + '</p>';
         return;
     }
-    
+
     if (!data || data.length === 0) {
         list.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding:20px;">У вас нет заявок.</p>';
         show('blocked-tickets');
         return;
     }
-    
+
     list.innerHTML = data.map(t => `
       <div class="admin-block">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1922,28 +2130,28 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         </div>
         <p style="font-size:13px; margin-top:5px;">${esc((t.message || '').substring(0, 80))}...</p>
         <div style="margin-top:10px;">
-          ${t.status === 'closed' 
-            ? '<span class="status-badge status-closed">Закрыто</span>' 
+          ${t.status === 'closed'
+            ? '<span class="status-badge status-closed">Закрыто</span>'
             : '<span class="status-badge status-open">На рассмотрении</span>'
           }
         </div>
       </div>
     `).join('');
-    
+
     show('blocked-tickets');
   };
 
-  // --- МОИ ЗАЯВКИ В ПРОФИЛЕ ---
+  // ========== МОИ ЗАЯВКИ В ПРОФИЛЕ ==========
   window.openMyTickets = async () => {
     const list = document.getElementById('my-tickets-list');
     if (!currentUser) return;
-    
+
     const { data, error } = await supabase.from('orders')
         .select('*')
         .eq('buyer_id', currentUser.id)
-        .neq('status', 'admin_chat') 
+        .neq('status', 'admin_chat')
         .order('created_at', { ascending: false });
-        
+
     if (error) {
         list.innerHTML = '<p style="color:red;">Ошибка загрузки: ' + error.message + '</p>';
         return;
@@ -1961,14 +2169,14 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         </div>
         <p style="font-size:13px; margin-top:5px; color:var(--text-muted);">${esc((t.message || '').substring(0, 50))}...</p>
         <div style="margin-top:10px;">
-          ${t.status === 'closed' 
-            ? '<span class="status-badge status-closed">Закрыто</span>' 
+          ${t.status === 'closed'
+            ? '<span class="status-badge status-closed">Закрыто</span>'
             : '<span class="status-badge status-open">Открыто</span>'
           }
         </div>
       </div>
     `).join('');
-    
+
     show('my-tickets');
   };
 
@@ -1988,7 +2196,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     `).join('');
   }
 
-  // --- АДМИНКА: ОТЗЫВЫ ---
+  // ========== АДМИНКА: ОТЗЫВЫ ==========
   async function loadAdminReviews(container) {
     const { data } = await supabase.from('reviews').select('*').order('created_at', { ascending: false });
     container.innerHTML = `
@@ -2041,10 +2249,10 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     switchAdminTab('reviews', document.querySelectorAll('.admin-tab')[8]);
   }
 
-  // --- НАСТРОЙКИ ---
+  // ========== НАСТРОЙКИ ==========
   async function loadHeroSettings(container) {
     const { data } = await supabase.from('profiles').select('hero_width, hero_height, hero_fit, email').eq('nickname', 'KupiGame').single();
-    
+
     container.innerHTML = `
       <div class="admin-block">
         <h3 style="margin-bottom:15px;">Обложка на главную</h3>
@@ -2069,7 +2277,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     `;
   }
 
-  // NEW: сохранение email владельца
   window.saveOwnerEmail = async () => {
     const email = document.getElementById('admin-owner-email').value.trim();
     if (!email || !isValidEmail(email)) return alert('Введите корректный email');
@@ -2099,7 +2306,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     if(!input.files[0]) return;
     const reader = new FileReader();
     reader.onload = async (e) => {
-      const base64 = e.target.result;     
+      const base64 = e.target.result;
       const { error } = await supabase.from('profiles').update({
         hero_url: base64,
         hero_width: width,
@@ -2108,7 +2315,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       }).eq('id', currentUser.id);
 
       if(error) { alert('Ошибка: ' + error.message); return; }
-      
+
       applyHero();
       alert('Обложка и настройки сохранены!');
     };  reader.readAsDataURL(input.files[0]);
@@ -2124,11 +2331,11 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   window.adminChangeUserPass = async (id) => {
     alert('Для смены пароля перейдите в панель Supabase (вкладка "Люди").');
   };
-  
-  // --- ДОКУМЕНТЫ ---
+
+  // ========== ДОКУМЕНТЫ ==========
   const docs = {
-    privacy: { 
-      title: "Политика конфиденциальности", 
+    privacy: {
+      title: "Политика конфиденциальности",
       text: `Политика конфиденциальности
 
 3 ноября 2026г.
@@ -2170,8 +2377,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 7.1. Администрация вправе изменять условия Политики без предварительного уведомления.
 7.2. Продолжение использования Сервиса после внесения изменений означает согласие Пользователя с новой редакцией Политики.`
     },
-    terms: { 
-      title: "Пользовательское соглашение", 
+    terms: {
+      title: "Пользовательское соглашение",
       text: `Пользовательское соглашение
 
 3 ноября 2026г.
@@ -2257,20 +2464,30 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
       const { data: profile } = await supabase.from('profiles').select('*').eq('id', session.user.id).single();
-      if(profile) { 
-        currentUser = profile; 
-        updateAuthUI(); 
+      if(profile) {
+        currentUser = profile;
+        await syncEmailFromAuth();
+        updateAuthUI();
       }
     }
-    
+
     const { data: adminProfile } = await supabase.from('profiles').select('catalog_bg').eq('nickname', 'KupiGame').single();
     if (adminProfile && adminProfile.catalog_bg) {
         catalogBgUrl = adminProfile.catalog_bg;
     }
 
+    // Если пользователь кликнул ссылку из письма сброса — откроем экран нового пароля
+    supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        document.getElementById('recovery-newpass').value = '';
+        document.getElementById('recovery-newpass2').value = '';
+        show('recovery-newpass');
+      }
+    });
+
     await applyHero();
   }
-  
+
   init();
 </script>
 </body>
