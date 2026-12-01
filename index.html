@@ -1383,6 +1383,27 @@
     margin-bottom: 18px;
     line-height: 1.5;
   }
+
+.sys-msg{align-self:center;max-width:92%;text-align:center;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word;font-weight:600}
+.sys-pay{background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.6);color:#d8b4fe}
+.sys-deliv{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.6);color:#6ee7b7;user-select:all}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:14px;cursor:pointer}
+.switch{position:relative;width:46px;height:26px;flex-shrink:0;display:inline-block}
+.switch input{opacity:0;width:0;height:0;margin:0;padding:0;position:absolute}
+.switch .slider{position:absolute;inset:0;background:#3a3a4a;border-radius:26px;transition:.2s}
+.switch .slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.slider{background:var(--primary)}
+.switch input:checked+.slider:before{transform:translateX(20px)}
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;position:relative;z-index:2}
+.order-title{font-weight:bold;font-size:16px;margin-bottom:4px}
+.order-meta{font-size:13px;color:var(--text-muted);margin-bottom:8px}
+.order-timer{font-size:13px;color:var(--orange);font-weight:600;margin-bottom:10px}
+.order-btns{display:flex;gap:8px;flex-wrap:wrap}
+.order-btns button{flex:1;min-width:140px;margin-top:0}
+.pstatus{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold}
+.pstatus.paid{background:rgba(107,114,128,.25);color:#d1d5db}
+.pstatus.delivered{background:rgba(16,185,129,.2);color:#10b981}
+.pstatus.pending{background:rgba(249,115,22,.2);color:#fb923c}
 </style>
 </head>
 <body>
@@ -1418,6 +1439,8 @@
     </div>
     <div class="dropdown-menu">
       <button onclick="show('profile')">Мой профиль</button>
+      <button onclick="show('pending')">Ожидают оплаты</button>
+      <button onclick="show('my-purchases')">Мои покупки</button>
       <button onclick="show('admin')" id="nav-admin" class="admin hidden">Админ-панель 👑</button>
       <button onclick="logout()" class="logout">Выйти</button>
     </div>
@@ -1637,6 +1660,18 @@
   </section>
 
   <!-- ================== ЧАТЫ ================== -->
+  <section class="screen" id="screen-pending">
+    <button class="back-btn" onclick="show('profile')" style="background: var(--card); border: 1px solid var(--border); color: #fff; padding: 8px 15px; border-radius: 8px; cursor: pointer; margin-bottom: 15px;">← Назад</button>
+    <h1 class="catalog-title" style="font-size: 24px; margin-bottom: 15px;">Ожидают оплаты</h1>
+    <div id="pending-list"></div>
+  </section>
+
+  <section class="screen" id="screen-my-purchases">
+    <button class="back-btn" onclick="show('profile')" style="background: var(--card); border: 1px solid var(--border); color: #fff; padding: 8px 15px; border-radius: 8px; cursor: pointer; margin-bottom: 15px;">← Назад</button>
+    <h1 class="catalog-title" style="font-size: 24px; margin-bottom: 15px;">Мои покупки</h1>
+    <div id="my-purchases-list"></div>
+  </section>
+
   <section class="screen" id="screen-chats">
     <button class="back-btn" onclick="show('home')" style="background: var(--card); border: 1px solid var(--border); color: #fff; padding: 8px 15px; border-radius: 8px; cursor: pointer; margin-bottom: 15px;">← Назад</button>
     <h1 class="catalog-title" style="font-size: 24px;">Мои чаты</h1>
@@ -1719,6 +1754,12 @@ let currentTicketId = null;
 let isAdminView = false;
 let currentProducts = [];
 let previousScreen = 'products';
+const YOOMONEY_WALLET = '4100000000000000'; // TODO: номер вашего кошелька ЮMoney
+const PURCHASE_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+let chatReturn = null;
+let currentChatIsPurchase = false;
+let adminReturnTab = null;
+let countdownTimer = null;
 let catalogBgUrl = '';
 
 const isAdmin = () => !!(currentUser && (currentUser.is_admin === true || currentUser.nickname === 'KupiGame'));
@@ -1826,7 +1867,10 @@ window.show = async (screen) => {
   document.querySelectorAll('.main-nav button').forEach(b => b.classList.remove('active'));
   if (screen === 'home') document.getElementById('nav-home').classList.add('active');
   if (screen === 'catalog') { document.getElementById('nav-catalog').classList.add('active'); loadGames(); }
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
   if (screen === 'chats') { document.getElementById('nav-chats').classList.add('active'); loadChats(); }
+  if (screen === 'pending') loadPending();
+  if (screen === 'my-purchases') loadMyPurchases();
 
   if (screen === 'admin') {
     renderAdminTabs();
@@ -1852,13 +1896,17 @@ function renderAdminTabs() {
     <button class="admin-tab" onclick="switchAdminTab('blocked', this)">Заблокированные (<span id="blocked-count">0</span>)</button>
     <button class="admin-tab" onclick="switchAdminTab('unblock-requests', this)">Разблокировка (<span id="unblock-count">0</span>)</button>
     <button class="admin-tab" onclick="switchAdminTab('tickets', this)">Заявки</button>
-    <button class="admin-tab" onclick="switchAdminTab('admin-chats', this)">Админ-чаты</button>
+    <button class="admin-tab" onclick="switchAdminTab('sales', this)">Продажи</button>
+    <button class="admin-tab" onclick="switchAdminTab('admin-chats', this)">Чаты</button>
     <button class="admin-tab" onclick="switchAdminTab('reviews', this)">Отзывы</button>
     <button class="admin-tab" onclick="switchAdminTab('settings', this)">Настройки</button>
   `;
 
   checkBlockCounts();
-  switchAdminTab('games', tabsContainer.firstElementChild);
+  const rt = adminReturnTab; adminReturnTab = null;
+  const rb = rt && [...tabsContainer.children].find(b => (b.getAttribute('onclick') || '').includes("'" + rt + "'"));
+  if (rb) switchAdminTab(rt, rb);
+  else switchAdminTab('games', tabsContainer.firstElementChild);
 }
 
 window.switchAdminTab = async (tab, btn) => {
@@ -1878,6 +1926,7 @@ window.switchAdminTab = async (tab, btn) => {
     else if (tab === 'people') await loadAdminPeople(content);
     else if (tab === 'tickets') await loadAdminTickets(content);
     else if (tab === 'admin-chats') await loadAdminChats(content);
+    else if (tab === 'sales') await loadAdminSales(content);
     else if (tab === 'blocked') await loadBlockedUsers(content);
     else if (tab === 'unblock-requests') await loadAdminUnblockRequests(content);
     else if (tab === 'reviews') await loadAdminReviews(content);
@@ -2413,7 +2462,7 @@ window.openProductDetail = async (id) => {
 
       <div class="action-block">
         <div class="price-display">${priceDisplay}</div>
-        <button class="btn-primary" onclick="attemptPurchase('${esc(data.paylink || '').replace(/'/g, "\\'")}')" style="width: 100%;">Оплатить</button>
+        <button class="btn-primary" onclick="buyProduct(${data.id})" style="width: 100%;">Оплатить</button>
       </div>
     </div>
   `;
@@ -2516,6 +2565,188 @@ window.pay = (link) => {
     return alert('Некорректная ссылка.');
   }
   window.open(link, '_blank', 'noopener,noreferrer');
+}
+
+// ========== ПОКУПКИ / ЮMONEY ==========
+const SYS_MARK = '$SYS$', DELIV_MARK = '$DELIV$';
+
+function renderSysMsg(m) {
+  const t = m.message || '';
+  if (t.startsWith(SYS_MARK)) return `<div class="sys-msg sys-pay">${esc(t.slice(SYS_MARK.length))}</div>`;
+  if (t.startsWith(DELIV_MARK)) return `<div class="sys-msg sys-deliv">${esc(t.slice(DELIV_MARK.length))}</div>`;
+  return null;
+}
+
+window.toggleAutoDelivery = () => {
+  const on = document.getElementById('admin-auto-delivery').checked;
+  document.getElementById('admin-delivery-content').classList.toggle('hidden', !on);
+};
+
+function yoomoneyUrl(p) {
+  const q = new URLSearchParams({
+    receiver: YOOMONEY_WALLET,
+    'quickpay-form': 'button',
+    paymentType: 'AC',
+    sum: String(p.price),
+    label: p.label,
+    targets: ('Покупка: ' + (p.product_title || '')).slice(0, 150),
+    successURL: location.origin
+  });
+  return 'https://yoomoney.ru/quickpay/pay?' + q.toString();
+}
+
+window.buyProduct = async (productId) => {
+  if (!currentUser) {
+    if (confirm('Для покупки нужно войти или зарегистрироваться. Перейти ко входу?')) show('login');
+    return;
+  }
+  const win = window.open('about:blank', '_blank');
+  const since = new Date(Date.now() - PURCHASE_TTL_MS).toISOString();
+  let { data: existing } = await supabase.from('purchases').select('*')
+    .eq('buyer_id', currentUser.id).eq('product_id', productId).eq('status', 'pending')
+    .gte('created_at', since).order('created_at', { ascending: false }).limit(1);
+  let p = existing && existing[0];
+  if (!p) {
+    const { data, error } = await supabase.from('purchases')
+      .insert([{ buyer_id: currentUser.id, product_id: productId }]).select().single();
+    if (error) { if (win) win.close(); return toast('Не удалось создать заказ: ' + error.message, 'error'); }
+    p = data;
+  }
+  const url = yoomoneyUrl(p);
+  if (win) win.location.href = url;
+  else { toast('Разрешите всплывающие окна или оплатите из раздела «Ожидают оплаты»', 'info'); show('pending'); return; }
+  toast('Заказ создан. После оплаты он появится в «Мои покупки».', 'success');
+}
+
+window.payPending = (url) => {
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function fmtLeft(createdAt) {
+  const left = new Date(createdAt).getTime() + PURCHASE_TTL_MS - Date.now();
+  if (left <= 0) return null;
+  const m = Math.floor(left / 60000);
+  return `${Math.floor(m / 1440)} д ${Math.floor((m % 1440) / 60)} ч ${m % 60} мин`;
+}
+
+function tickCountdowns() {
+  document.querySelectorAll('[data-created]').forEach(el => {
+    const t = fmtLeft(el.dataset.created);
+    if (t === null) { const card = el.closest('.order-card'); if (card) card.remove(); }
+    else el.textContent = '⏳ Осталось: ' + t;
+  });
+  const list = document.getElementById('pending-list');
+  if (list && !list.querySelector('.order-card')) list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">Нет заказов, ожидающих оплаты</p>';
+}
+
+async function loadPending() {
+  const list = document.getElementById('pending-list');
+  if (!currentUser) { list.innerHTML = '<p style="text-align:center;padding:20px;">Войдите в аккаунт</p>'; return; }
+  const since = new Date(Date.now() - PURCHASE_TTL_MS).toISOString();
+  const { data, error } = await supabase.from('purchases').select('*')
+    .eq('buyer_id', currentUser.id).eq('status', 'pending').gte('created_at', since)
+    .order('created_at', { ascending: false });
+  if (error) { list.innerHTML = `<p style="color:red;">${esc(error.message)}</p>`; return; }
+  if (!data || data.length === 0) {
+    list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">Нет заказов, ожидающих оплаты</p>';
+    return;
+  }
+  list.innerHTML = data.map(p => `
+    <div class="order-card">
+      <div class="order-title">${esc(p.product_title)}</div>
+      <div class="order-meta">${p.price} ₽ · создан ${new Date(p.created_at).toLocaleString('ru-RU')}</div>
+      <div class="order-timer" data-created="${esc(p.created_at)}"></div>
+      <div class="order-btns">
+        <button class="btn-primary" onclick="payPending('${esc(yoomoneyUrl(p))}')">Оплатить</button>
+        <button class="btn-secondary" onclick="checkPayment('${p.id}')">Я оплатил — проверить</button>
+      </div>
+    </div>`).join('');
+  tickCountdowns();
+  countdownTimer = setInterval(tickCountdowns, 60000);
+}
+
+window.checkPayment = async (id) => {
+  const { data, error } = await supabase.from('purchases').select('status').eq('id', id).single();
+  if (error || !data) return toast('Не удалось проверить заказ', 'error');
+  if (data.status === 'pending') return toast('Оплата пока не поступила', 'info');
+  toast('Оплата поступила', 'success');
+  loadPending();
+}
+
+function statusBadgeP(st) {
+  if (st === 'delivered') return '<span class="pstatus delivered">Закрыт</span>';
+  if (st === 'paid') return '<span class="pstatus paid">Ожидается выдача товара</span>';
+  return '<span class="pstatus pending">Ожидает оплаты</span>';
+}
+
+async function loadMyPurchases() {
+  const list = document.getElementById('my-purchases-list');
+  if (!currentUser) { list.innerHTML = '<p style="text-align:center;padding:20px;">Войдите в аккаунт</p>'; return; }
+  const { data, error } = await supabase.from('purchases').select('*')
+    .eq('buyer_id', currentUser.id).in('status', ['paid', 'delivered'])
+    .order('created_at', { ascending: false });
+  if (error) { list.innerHTML = `<p style="color:red;">${esc(error.message)}</p>`; return; }
+  if (!data || data.length === 0) {
+    list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">У вас пока нет покупок</p>';
+    return;
+  }
+  list.innerHTML = data.map(p => `
+    <div class="order-card">
+      <div class="order-title">${esc(p.product_title)}</div>
+      <div class="order-meta">${p.price} ₽ · ${new Date(p.paid_at || p.created_at).toLocaleString('ru-RU')}</div>
+      <div style="margin-bottom:10px;">${statusBadgeP(p.status)}</div>
+      ${p.chat_id ? `<div class="order-btns"><button class="btn-primary" onclick="openChatFrom(${p.chat_id}, 'my-purchases')">Открыть чат</button></div>` : ''}
+    </div>`).join('');
+}
+
+window.openChatFrom = (chatId, src) => {
+  chatReturn = src;
+  openTicketView(chatId);
+}
+
+window.openAdminChatFrom = (chatId, src) => {
+  chatReturn = src;
+  openAdminTicket(chatId);
+}
+
+// ========== АДМИНКА: ПРОДАЖИ ==========
+async function loadAdminSales(container) {
+  const { data, error } = await supabase.from('purchases').select('*').order('created_at', { ascending: false });
+  if (error) { container.innerHTML = `<p style="color:red;">${esc(error.message)}</p>`; return; }
+  if (!data || data.length === 0) { container.innerHTML = '<p style="color: var(--text-muted); text-align:center; padding:20px;">Продаж пока нет</p>'; return; }
+  const ids = [...new Set(data.map(p => p.buyer_id))];
+  const { data: ps } = await supabase.from('profiles').select('id, nickname').in('id', ids);
+  const nicks = {}; (ps || []).forEach(p => nicks[p.id] = p.nickname);
+  container.innerHTML = data.map(p => `
+    <div class="admin-block" style="padding:15px;">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <strong>${esc(p.product_title)}</strong><strong>${p.price} ₽</strong>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin:6px 0;">Покупатель: ${esc(nicks[p.buyer_id] || '—')} · ${new Date(p.created_at).toLocaleString('ru-RU')}</p>
+      <div style="margin-bottom:10px;">${statusBadgeP(p.status)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${p.status === 'pending' ? `<button class="btn-small primary" onclick="adminConfirmPayment('${esc(p.label)}')">Подтвердить оплату</button>` : ''}
+        ${p.status === 'paid' ? `<button class="btn-small primary" onclick="openAdminChatFrom(${p.chat_id}, 'sales')">Чат</button><button class="btn-small" style="background:var(--green);color:#fff;" onclick="adminClosePurchase('${p.id}')">Закрыть</button>` : ''}
+        ${p.status === 'delivered' && p.chat_id ? `<button class="btn-small primary" onclick="openAdminChatFrom(${p.chat_id}, 'sales')">Чат</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+window.adminConfirmPayment = async (label) => {
+  if (!isAdmin()) return;
+  if (!confirm('Подтвердить получение оплаты? Покупателю будет создан чат и выдан товар.')) return;
+  const { error } = await supabase.rpc('confirm_purchase', { p_label: label });
+  if (error) return toast('Ошибка: ' + error.message, 'error');
+  toast('Оплата подтверждена', 'success');
+  loadAdminSales(document.getElementById('admin-content'));
+}
+
+window.adminClosePurchase = async (id) => {
+  if (!isAdmin()) return;
+  const { error } = await supabase.from('purchases').update({ status: 'delivered' }).eq('id', id).eq('status', 'paid');
+  if (error) return toast('Ошибка: ' + error.message, 'error');
+  toast('Заказ закрыт', 'success');
+  loadAdminSales(document.getElementById('admin-content'));
 }
 
 // ========== АДМИНКА: ИГРЫ ==========
@@ -2711,7 +2942,9 @@ async function loadAdminProducts(container) {
       <input type="number" id="admin-price" placeholder="Цена ₽">
       <textarea id="admin-shortdesc" placeholder="Краткое описание" style="height: 80px;"></textarea>
       <textarea id="admin-desc" placeholder="Подробное описание" style="height: 120px;"></textarea>
-      <input type="text" id="admin-paylink" placeholder="Ссылка на оплату">
+      <input type="text" id="admin-paylink" placeholder="Ссылка на оплату (необязательно)">
+      <label class="switch-row"><span>Авто-выдача после оплаты</span><span class="switch"><input type="checkbox" id="admin-auto-delivery" onchange="toggleAutoDelivery()"><span class="slider"></span></span></label>
+      <textarea id="admin-delivery-content" class="hidden" placeholder="Содержимое выдачи (например, логин:пароль)" style="height: 90px;"></textarea>
       <label style="color: var(--text-muted); font-size: 12px;">Скриншоты (до 10 фото):</label>
       <input type="file" id="product-img-upload" accept="image/*" multiple>
       <input type="hidden" id="edit-product-id" value="">
@@ -2857,18 +3090,31 @@ window.saveProduct = async () => {
     }
   }
 
+  const autoDelivery = document.getElementById('admin-auto-delivery').checked;
+  const deliveryContent = document.getElementById('admin-delivery-content').value;
+  if (autoDelivery && !deliveryContent.trim()) return alert('Укажите содержимое авто-выдачи');
+
+  const saveSecret = async (pid) => {
+    if (autoDelivery) return supabase.from('product_secrets').upsert({ product_id: pid, delivery_content: deliveryContent });
+    return supabase.from('product_secrets').delete().eq('product_id', pid);
+  };
+
   if (id) {
-    const updateData = { title, title_color: color, price: Number(price), shortdesc, description: desc, paylink, category, category_order };
+    const updateData = { title, title_color: color, price: Number(price), shortdesc, description: desc, paylink, category, category_order, auto_delivery: autoDelivery };
     if (imagesBase64.length > 0) updateData.images = imagesBase64;
     const { error } = await supabase.from('products').update(updateData).eq('id', id);
-    if (error) alert('Ошибка: ' + error.message);
-    else { alert('Товар обновлен!'); switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]); }
+    if (error) return alert('Ошибка: ' + error.message);
+    const { error: sErr } = await saveSecret(id);
+    if (sErr) return alert('Ошибка сохранения выдачи: ' + sErr.message);
+    alert('Товар обновлен!'); switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]);
   } else {
-    const { error } = await supabase.from('products').insert([{
-      game, title, title_color: color, price: Number(price), shortdesc, description: desc, paylink, images: imagesBase64, category, category_order
-    }]);
-    if (error) alert('Ошибка: ' + error.message);
-    else { alert('Товар добавлен!'); switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]); }
+    const { data: ins, error } = await supabase.from('products').insert([{
+      game, title, title_color: color, price: Number(price), shortdesc, description: desc, paylink, images: imagesBase64, category, category_order, auto_delivery: autoDelivery
+    }]).select('id').single();
+    if (error) return alert('Ошибка: ' + error.message);
+    const { error: sErr } = await saveSecret(ins.id);
+    if (sErr) return alert('Ошибка сохранения выдачи: ' + sErr.message);
+    alert('Товар добавлен!'); switchAdminTab('products', document.querySelectorAll('.admin-tab')[1]);
   }
 }
 
@@ -2884,6 +3130,10 @@ window.editProduct = async (id) => {
   document.getElementById('admin-shortdesc').value = data.shortdesc || '';
   document.getElementById('admin-desc').value = data.description || '';
   document.getElementById('admin-paylink').value = data.paylink || '';
+  const { data: sec } = await supabase.from('product_secrets').select('delivery_content').eq('product_id', id).maybeSingle();
+  document.getElementById('admin-auto-delivery').checked = !!data.auto_delivery;
+  document.getElementById('admin-delivery-content').value = (sec && sec.delivery_content) || '';
+  toggleAutoDelivery();
 
   document.getElementById('product-form-title').textContent = 'Редактировать товар';
   document.getElementById('product-submit-btn').textContent = 'Сохранить изменения';
@@ -2898,6 +3148,9 @@ window.resetProductForm = () => {
   document.getElementById('admin-shortdesc').value = '';
   document.getElementById('admin-desc').value = '';
   document.getElementById('admin-paylink').value = '';
+  document.getElementById('admin-auto-delivery').checked = false;
+  document.getElementById('admin-delivery-content').value = '';
+  toggleAutoDelivery();
   document.getElementById('admin-category-input').value = '';
   document.getElementById('admin-category-order').value = '1';
   document.getElementById('product-img-upload').value = '';
@@ -3050,14 +3303,14 @@ async function loadAdminTickets(container) {
 }
 
 async function loadAdminChats(container) {
-  const { data } = await supabase.from('orders').select('*').eq('status', 'admin_chat');
+  const { data } = await supabase.from('orders').select('*').in('status', ['admin_chat', 'purchase']).order('created_at', { ascending: false });
   container.innerHTML = (data || []).map(t => `
     <div class="admin-block">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <strong>Диалог с пользователем</strong>
+        <strong>${t.status === 'purchase' ? '🛒 Чат покупки' : 'Диалог с пользователем'}</strong>
         <div style="display: flex; gap: 10px;">
-          <button onclick="openAdminTicket(${t.id})" class="btn-small primary">Открыть</button>
-          <button onclick="deleteTicketAdmin(${t.id})" class="btn-small red">Удалить</button>
+          <button onclick="openAdminChatFrom(${t.id}, 'admin-chats')" class="btn-small primary">Открыть</button>
+          ${t.status === 'purchase' ? '' : `<button onclick="deleteTicketAdmin(${t.id})" class="btn-small red">Удалить</button>`}
         </div>
       </div>
       <p style="font-size: 13px; margin-top: 5px;">${esc((t.message || '').substring(0, 50))}...</p>
@@ -3074,12 +3327,13 @@ window.openAdminTicket = async (id) => {
   const { data: msgs } = await supabase.from('ticket_messages').select('*').eq('ticket_id', id).order('created_at');
 
   const chatBox = document.getElementById('ticket-chat-box');
-  let chatHtml = `<div class="chat-msg their-msg">
+  let chatHtml = ticket.status === 'purchase' ? '' : `<div class="chat-msg their-msg">
     <div class="msg-sender">${esc(buyer ? buyer.nickname : 'Покупатель')}</div>
     <div style="white-space: pre-wrap;">${esc(ticket.message)}</div>
   </div>`;
 
   if (msgs) msgs.forEach(m => {
+    const sys = renderSysMsg(m); if (sys) { chatHtml += sys; return; }
     const isMsgAdmin = m.sender_id === currentUser.id;
     const senderName = isMsgAdmin ? 'KupiGame <span class="admin-tag">Админ</span>' : esc(buyer ? buyer.nickname : 'Покупатель');
 
@@ -3093,10 +3347,12 @@ window.openAdminTicket = async (id) => {
   document.getElementById('ticket-status-badge').innerHTML = '';
   document.getElementById('ticket-reply-area').style.display = 'block';
   document.getElementById('ticket-actions').style.display = 'flex';
-  document.getElementById('ticket-actions').innerHTML = `
+  currentChatIsPurchase = ticket.status === 'purchase';
+  document.getElementById('ticket-actions').innerHTML = currentChatIsPurchase ? '' : `
     <button class="btn-red" onclick="closeTicket()">Закрыть</button>
     <button class="btn-red" onclick="deleteTicketAdmin(${id})" style="background: #333;">Удалить</button>
   `;
+  if (currentChatIsPurchase) document.getElementById('ticket-status-badge').innerHTML = '<span class="status-badge" style="background:rgba(139,92,246,.2);color:#c4b5fd">Чат покупки</span>';
   show('ticket-view');
   chatBox.scrollTop = chatBox.scrollHeight;
 }
@@ -3119,7 +3375,10 @@ window.deleteTicketAdmin = async (id) => {
 
 // ========== ЧАТЫ (ДЛЯ ПОЛЬЗОВАТЕЛЯ) ==========
 async function loadChats() {
-  const { data } = await supabase.from('orders').select('*').eq('buyer_id', currentUser.id).order('created_at', { ascending: false });
+  const admin = isAdmin();
+  let q = supabase.from('orders').select('*').order('created_at', { ascending: false });
+  q = admin ? q.in('status', ['admin_chat', 'purchase']) : q.eq('buyer_id', currentUser.id);
+  const { data } = await q;
   const list = document.getElementById('chats-list');
   if (!data || data.length === 0) {
     list.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">У вас нет чатов</p>';
@@ -3131,22 +3390,31 @@ async function loadChats() {
     ? `<img src="${esc(adminProfile.avatar)}">`
     : 'K';
 
+  const nicks = {};
+  if (admin) {
+    const ids = [...new Set(data.map(t => t.buyer_id))];
+    const { data: ps } = await supabase.from('profiles').select('id, nickname').in('id', ids);
+    (ps || []).forEach(p => nicks[p.id] = p.nickname);
+  }
+
   list.innerHTML = data.map(t => {
-    const name = 'KupiGame';
+    const isPurchase = t.status === 'purchase';
+    const name = admin ? esc(nicks[t.buyer_id] || 'Покупатель') : 'KupiGame';
     const avatar = adminAvatar;
-    const rawMsg = t.message || '';
+    const rawMsg = (t.message || '').replace(/^\$(SYS|DELIV)\$/, '');
     const lastMsg = rawMsg.length > 40 ? rawMsg.substring(0, 40) + '...' : rawMsg;
-    const isUnread = t.is_read_by_buyer === false;
+    const isUnread = !admin && t.is_read_by_buyer === false;
+    const open = admin ? `openAdminChatFrom(${t.id}, 'chats')` : `openChatFrom(${t.id}, 'chats')`;
 
     return `
-      <div class="chat-list-item ${isUnread ? 'unread' : ''}" onclick="openTicketView(${t.id})">
+      <div class="chat-list-item ${isUnread ? 'unread' : ''}" onclick="${open}">
         <div class="chat-avatar">${avatar}</div>
         <div class="chat-info">
-          <div class="chat-name">${name} ${isUnread ? '<span class="unread-badge orange">1</span>' : ''}</div>
+          <div class="chat-name">${isPurchase ? '🛒 ' : ''}${name} ${isUnread ? '<span class="unread-badge orange">1</span>' : ''}</div>
           <div class="chat-last-msg">${esc(lastMsg)}</div>
         </div>
         <div class="chat-actions">
-          <button class="btn-small red" onclick="event.stopPropagation(); deleteUserChat(${t.id})">Удалить</button>
+          ${isPurchase ? '' : `<button class="btn-small red" onclick="event.stopPropagation(); deleteUserChat(${t.id})">Удалить</button>`}
         </div>
       </div>
     `;
@@ -3173,13 +3441,14 @@ window.openTicketView = async (id) => {
   const { data: msgs } = await supabase.from('ticket_messages').select('*').eq('ticket_id', id).order('created_at');
 
   const chatBox = document.getElementById('ticket-chat-box');
-  let chatHtml = `<div class="chat-msg their-msg">
+  let chatHtml = ticket.status === 'purchase' ? '' : `<div class="chat-msg their-msg">
     <div class="msg-sender">${esc(currentUser.nickname)}</div>
     <div style="white-space: pre-wrap;">${esc(ticket.message)}</div>
   </div>`;
 
   if (msgs) {
     msgs.forEach(m => {
+      const sys = renderSysMsg(m); if (sys) { chatHtml += sys; return; }
       const isAdminMsg = m.sender_id !== currentUser.id;
       const senderName = isAdminMsg ? 'KupiGame <span class="admin-tag">Админ</span>' : esc(currentUser.nickname);
 
@@ -3204,11 +3473,25 @@ window.openTicketView = async (id) => {
     replyArea.style.display = 'block';
     actionsArea.style.display = 'none';
   }
+  currentChatIsPurchase = ticket.status === 'purchase';
+  if (currentChatIsPurchase) statusBadge.innerHTML = '<span class="status-badge" style="background:rgba(139,92,246,.2);color:#c4b5fd">Чат покупки</span>';
   show('ticket-view');
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
 window.goBackFromTicket = () => {
+  if (currentChatIsPurchase) {
+    const back = chatReturn;
+    if (isAdminView) {
+      isAdminView = false;
+      if (back === 'chats') return show('chats');
+      adminReturnTab = back === 'admin-chats' ? 'admin-chats' : 'sales';
+      return show('admin');
+    }
+    if (back === 'pending') return show('pending');
+    if (back === 'my-purchases') return show('my-purchases');
+    return show('chats');
+  }
   if (isAdminView) {
     isAdminView = false;
     show('admin');
@@ -3290,7 +3573,7 @@ window.openBlockedTickets = async () => {
   const { data, error } = await supabase.from('orders')
     .select('*')
     .eq('buyer_id', currentUser.id)
-    .neq('status', 'admin_chat')
+    .not('status', 'in', '(admin_chat,purchase)')
     .order('created_at', { ascending: false });
 
   if (error) {
@@ -3331,7 +3614,7 @@ window.openMyTickets = async () => {
   const { data, error } = await supabase.from('orders')
     .select('*')
     .eq('buyer_id', currentUser.id)
-    .neq('status', 'admin_chat')
+    .not('status', 'in', '(admin_chat,purchase)')
     .order('created_at', { ascending: false });
 
   if (error) {
