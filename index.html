@@ -2592,7 +2592,7 @@ function yoomoneyUrl(p) {
     targets: ('Покупка: ' + (p.product_title || '')).slice(0, 150),
     successURL: location.origin
   });
-  return 'https://yoomoney.ru/quickpay/pay?' + q.toString();
+  return 'https://yoomoney.ru/quickpay/confirm?' + q.toString();
 }
 
 window.buyProduct = async (productId) => {
